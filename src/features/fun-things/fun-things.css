@@ -1,4 +1,4 @@
-.arcade-room { min-height: 367px; padding: 12px; display: flex; flex-direction: column; gap: 10px; background: #e0e7cf; }
+.arcade-room { height: auto; min-height: 367px; padding: 12px; display: flex; flex-direction: column; gap: 10px; background: #e0e7cf; }
 .arcade-heading p { margin: 4px 0 0; font-size: 16px; line-height: 1.4; }
 .game-picker { display: flex; flex-direction: column; gap: 10px; }
 .arcade-heading h1 { margin: 4px 0 0; font-size: 32px; letter-spacing: 1px; }
