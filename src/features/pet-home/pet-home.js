@@ -3,7 +3,7 @@ import { drawOwlPose, owlSpriteUrl, startOwlIdle } from './pet-art.mjs';
 import { getRoomScene } from './room-scene.mjs';
 import { DEFAULT_PET_COLOR, DEFAULT_PET_SECONDARY_COLOR, PET_COLOR_KEY, PET_SECONDARY_COLOR_KEY, PET_COLORS, recolorPetPixels } from './pet-appearance.mjs';
 import { createPetMood, PET_LAST_SEEN_KEY, shouldPetSleep } from './pet-mood.mjs';
-import { KEY, initialState, settle } from '../pomodoro/timer.mjs';
+import { KEY, focusMinutesEarned, initialState, settle } from '../pomodoro/timer.mjs';
 import { getPetProgress, PET_BONUS_XP_KEY, PET_XP_BASELINE_KEY } from './pet-progress.mjs';
 
 const extension = Boolean(globalThis.chrome?.runtime?.id);
@@ -11,10 +11,41 @@ const levelLabel = document.querySelector('.pet-level');
 const xpCount = document.querySelector('.xp-count');
 const xpBar = document.querySelector('.xp-bar');
 const xpDetail = document.querySelector('.xp-detail');
-let progressState;
+const petProgress = document.querySelector('.pet-progress');
+const petStage = document.querySelector('.pet-stage');
+const focusWidget = document.querySelector('.focus-widget');
 let shopData;
 let prototypeXP = 0;
 let focusBaseline = 0;
+
+// Swap between the pet room and focus timer, and mark the selected navigation item.
+function selectRoomView(view) {
+  const showingFocus = view === 'focus';
+  petProgress.hidden = showingFocus;
+  petStage.hidden = showingFocus;
+  focusWidget.hidden = !showingFocus;
+  document.querySelectorAll('.home-menus [data-view]').forEach(link => {
+    if (link.dataset.view === view) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  if (!showingFocus) refreshProgress();
+}
+
+document.querySelectorAll('.home-menus [data-view]').forEach(link => {
+  link.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    selectRoomView(link.dataset.view);
+  });
+});
+
+// Let the room follow the widget height, including when its settings open.
+focusWidget.addEventListener('load', () => {
+  const widget = focusWidget.contentDocument.querySelector('.widget');
+  const resizeWidget = () => { focusWidget.style.height = `${widget.offsetHeight}px`; };
+  resizeWidget();
+  new ResizeObserver(resizeWidget).observe(widget);
+});
 
 let petName = 'Boi';
 
@@ -38,16 +69,15 @@ async function loadPetName() {
 loadPetName();
 
 function renderProgress(state, bonusXP = prototypeXP, baseline = focusBaseline) {
-  progressState = state;
   prototypeXP = bonusXP;
   focusBaseline = baseline;
-  const { level, xp, totalXP, requiredXP } = getPetProgress(state?.focusMinutes, bonusXP, baseline);
+  const { level, xp, totalXP, requiredXP } = getPetProgress(focusMinutesEarned(state), bonusXP, baseline);
   levelLabel.textContent = `Lv. ${level}`;
   xpCount.textContent = `${xp} / ${requiredXP} XP`;
   xpBar.max = requiredXP;
   xpBar.value = xp;
   xpBar.setAttribute('aria-valuetext', `Level ${level}, ${xp} of ${requiredXP} XP toward next level`);
-  xpDetail.textContent = '';
+  xpDetail.textContent = 'Focus time: 1 min = 1 XP';
   xpBar.title = `Total: ${totalXP} XP`;
   const { gold } = shopView(state?.focusMinutes, bonusXP, baseline, shopData);
   document.querySelector('.coin-count').textContent = gold;
@@ -120,7 +150,7 @@ resetXPButton.addEventListener('click', async () => {
       const saved = localStorage.getItem(KEY);
       state = settle(saved ? JSON.parse(saved) : initialState()).state;
     }
-    const baseline = getPetProgress(state.focusMinutes).totalXP;
+    const baseline = getPetProgress(focusMinutesEarned(state)).totalXP;
     if (extension) {
       await chrome.storage.local.set({ [PET_BONUS_XP_KEY]: 0, [PET_XP_BASELINE_KEY]: baseline });
     } else {
@@ -152,7 +182,7 @@ updateRoomScene();
 window.setInterval(() => {
   if (!document.hidden) {
     updateRoomScene();
-    if (!extension) refreshProgress();
+    refreshProgress();
   }
 }, 60_000);
 document.addEventListener('visibilitychange', () => {
@@ -240,6 +270,20 @@ for (const swatches of swatchGroups) {
 
 document.querySelector('.dresser').addEventListener('click', () => palette.showModal());
 document.querySelector('.palette-close').addEventListener('click', () => palette.close());
+
+const radioButton = document.querySelector('.radio-button');
+const radioPlayer = document.querySelector('.radio-player');
+radioButton.addEventListener('click', () => {
+  radioPlayer.hidden = false;
+  if (!radioPlayer.hasAttribute('src')) radioPlayer.src = radioPlayer.dataset.src;
+  radioButton.setAttribute('aria-expanded', 'true');
+});
+window.addEventListener('message', event => {
+  if (event.source !== radioPlayer.contentWindow || event.data?.type !== 'radio:close') return;
+  radioPlayer.hidden = true;
+  radioButton.setAttribute('aria-expanded', 'false');
+  radioButton.focus();
+});
 
 async function restorePetColor() {
   const version = colorVersion;

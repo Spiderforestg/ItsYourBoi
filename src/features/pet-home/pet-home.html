@@ -13,12 +13,13 @@
       <section class="pet-progress" aria-label="Pet level and experience">
         <div class="xp-heading"><span class="pet-identity"><span class="pet-name">Boi</span><span class="pet-level">Lv. —</span></span><span class="xp-count">— / 100 XP</span></div>
         <progress class="xp-bar" max="100" value="0" aria-label="XP toward next level"></progress>
-        <p class="xp-detail" role="status"></p>
+        <p class="xp-detail" role="status">Focus time: 1 min = 1 XP</p>
         <div class="wallet-clock-row">
           <span class="pet-wallet" aria-label="Coins: 0"><span class="coin-icon" aria-hidden="true"></span><span class="coin-count">0</span></span>
           <time class="room-clock" aria-label="Local date and time"></time>
         </div>
       </section>
+      <iframe class="focus-widget" src="../pomodoro/pomodoro.html" title="Pomodoro timer" loading="lazy" hidden></iframe>
       <div class="pet-stage">
         <div class="prototype-controls">
           <button class="prototype-xp" type="button" title="Prototype: add 50 test XP (saved separately from focus time)">+50 XP<span>TEST</span></button>
@@ -29,6 +30,12 @@
           <span class="cloud"></span><span class="landscape"></span>
         </div>
         <button class="dresser" type="button" aria-label="Open pet color palette" aria-haspopup="dialog" aria-controls="color-palette" title="Change Boi's color"><span class="dresser-mirror" aria-hidden="true"></span><span class="dresser-drawers" aria-hidden="true"></span></button>
+        <button class="radio-button" type="button" aria-label="Open radio music player" aria-controls="radio-player" aria-expanded="false" title="Open radio music player">
+          <span class="radio-display" aria-hidden="true">FM</span>
+          <span class="radio-speaker" aria-hidden="true"></span>
+          <span class="radio-knob" aria-hidden="true"></span>
+        </button>
+        <iframe class="radio-player" id="radio-player" data-src="../main/music/radio.html" title="Radio music player" hidden></iframe>
         <div class="floor" aria-hidden="true"></div>
         <div class="rug" aria-hidden="true"></div>
         <div class="pet-shadow" aria-hidden="true"></div>
@@ -39,12 +46,12 @@
     </section>
 
     <nav class="menus home-menus" aria-label="Main navigation">
-      <a href="pet-home.html" aria-current="page"><span class="menu-icon home-icon" aria-hidden="true"></span><span>HOME</span></a>
-      <a href="../../pomodoro.html"><span class="menu-icon clock-icon" aria-hidden="true"></span><span>FOCUS</span></a>
-      <a href="../../todo.html"><span class="menu-icon task-icon" aria-hidden="true"></span><span>TASKS</span></a>
+      <a href="pet-home.html" data-view="home" aria-current="page"><span class="menu-icon home-icon" aria-hidden="true"></span><span>HOME</span></a>
+      <a href="../pomodoro/pomodoro.html" data-view="focus"><span class="menu-icon clock-icon" aria-hidden="true"></span><span>FOCUS</span></a>
+      <a href="../todo/todo.html"><span class="menu-icon task-icon" aria-hidden="true"></span><span>TASKS</span></a>
       <a href="../shop/shop.html"><span class="menu-icon shop-icon" aria-hidden="true"></span><span>SHOP</span></a>
       <a href="../feed/feed.html"><span class="menu-icon food-icon" aria-hidden="true"></span><span>FEED</span></a>
-      <button type="button" disabled aria-label="Dress up (coming soon)" title="着せ替え：準備中"><span class="menu-icon dress-icon" aria-hidden="true"></span><span>DRESS</span></button>
+      <a href="../fun-things/flashcards/flashcards.html" aria-label="Open flashcards" title="Open flashcards"><span class="menu-icon dress-icon" aria-hidden="true"></span><span>DRESS</span></a>
       <a href="../fun-things/fun-things.html"><span class="menu-icon fun-icon" aria-hidden="true"></span><span class="fun-label">FUN<br>THINGS</span></a>
       <a href="../../../index.html"><span class="menu-icon start-icon" aria-hidden="true">←</span><span>START</span></a>
     </nav>
