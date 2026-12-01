@@ -2,6 +2,7 @@ import { openSnake, closeSnake } from './snake/snake.js';
 import { openBrickBreaker, closeBrickBreaker } from './brick-breaker/brick-breaker.js';
 
 const playableGames = {
+  memory: { link: 'memory-match/memory-match.html', controls: 'Match each flashcard title to its description.' },
   snake: { panel: '.snake-panel', open: openSnake, close: closeSnake, controls: 'Arrow keys / WASD to move. Space to pause.' },
   brick: { panel: '.brick-panel', open: openBrickBreaker, close: closeBrickBreaker, controls: 'Left / Right or A / D to move. Space to launch / pause.' },
 };
@@ -62,11 +63,16 @@ selectGame(games[0]);
 playButton.addEventListener('click', () => {
   const game = playableGames[selectedGame.id];
   if (!game) return;
+  if (game.link) {
+    window.location.href = game.link;
+    return;
+  }
   document.querySelector('.game-picker').hidden = true;
   document.querySelector(game.panel).hidden = false;
   game.open();
 });
 for (const game of Object.values(playableGames)) {
+  if (game.link) continue;
   document.querySelector(`${game.panel} .game-back`).addEventListener('click', () => {
     game.close();
     document.querySelector(game.panel).hidden = true;
