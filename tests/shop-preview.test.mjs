@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { KEY, initialState } from '../src/features/pomodoro/timer.mjs';
-import { SHOP_KEY } from '../src/features/shop/catalog.mjs';
+import { SHOP_KEY, TEST_GOLD_AMOUNT } from '../src/features/shop/catalog.mjs';
 import { requestShop } from '../src/features/shop/shop-store.mjs';
 
 test('preview purchases serialize across tabs, persist, and preserve inventory on failed saves', async () => {
@@ -39,6 +39,12 @@ test('preview purchases serialize across tabs, persist, and preserve inventory o
     assert.equal(feedAttempts.filter(result => result.status === 'fulfilled').length, 1);
     assert.equal((await requestShop()).inventory.apple, 0);
     assert.equal((await requestShop()).gold, 0);
+    const beforeGrant = await requestShop();
+    await requestShop('addTestGold');
+    assert.equal((await requestShop()).gold, TEST_GOLD_AMOUNT);
+    assert.equal((await requestShop()).level, beforeGrant.level);
+    assert.equal(JSON.parse(data.get(KEY)).focusMinutes, 35);
+    assert.equal((await requestShop('buy', 'apple')).gold, TEST_GOLD_AMOUNT - 5);
     delete navigator.locks;
     await assert.rejects(requestShop('buy', 'apple'), /Web Locks/);
   } finally {

@@ -1,14 +1,16 @@
 import { illustration } from './item-art.mjs';
-import { ITEMS, SHOP_KEY } from './catalog.mjs';
+import { ITEMS, SHOP_KEY, TEST_GOLD_AMOUNT } from './catalog.mjs';
 import { requestShop } from './shop-store.mjs';
 import { KEY } from '../pomodoro/timer.mjs';
 import { PET_BONUS_XP_KEY, PET_XP_BASELINE_KEY } from '../pet-home/pet-progress.mjs';
 
 const list = document.getElementById('shop-items');
 const status = document.getElementById('shop-status');
+const testGoldButton = document.getElementById('shop-test-gold');
+testGoldButton.textContent = `+${TEST_GOLD_AMOUNT} TEST GOLD`;
 let filter = 'all';
 let state;
-let buying = false;
+let busy = false;
 let refreshVersion = 0;
 function text(tag, className, value) {
   const element = document.createElement(tag);
@@ -19,6 +21,7 @@ function text(tag, className, value) {
 function render() {
   document.getElementById('shop-level').textContent = `Lv. ${state?.level ?? '—'}`;
   document.getElementById('shop-gold').textContent = state?.gold ?? '—';
+  testGoldButton.disabled = !state || busy;
   const cards = ITEMS.filter(item => filter === 'all' || item.category === filter).map(item => {
     const locked = state && state.level < item.level;
     const count = state?.inventory[item.id] ?? 0;
@@ -37,7 +40,7 @@ function render() {
     buy.dataset.item = item.id;
     const label = !state ? 'UNAVAILABLE' : owned ? 'OWNED' : locked ? `LEVEL ${item.level} NEEDED` : !affordable ? 'NEED GOLD' : 'BUY';
     buy.append(text('span', '', label), text('span', '', `${item.price} G`));
-    buy.disabled = !state || buying || owned || locked || !affordable;
+    buy.disabled = !state || busy || owned || locked || !affordable;
     buy.setAttribute('aria-label', `${item.name}, ${item.price} gold. ${label}.`);
     details.append(buy);
     card.append(illustration(item), details);
@@ -49,12 +52,12 @@ async function refresh() {
   const version = ++refreshVersion;
   try {
     const next = await requestShop();
-    if (version !== refreshVersion || buying) return;
+    if (version !== refreshVersion || busy) return;
     state = next;
     render();
     status.textContent = 'Find a little something. Scroll to browse.';
   } catch (error) {
-    if (version !== refreshVersion || buying) return;
+    if (version !== refreshVersion || busy) return;
     // Stop purchases against a stale balance if storage is unavailable.
     state = null;
     render();
@@ -64,9 +67,9 @@ async function refresh() {
 }
 list.addEventListener('click', async event => {
   const button = event.target.closest('button[data-item]');
-  if (!button || button.disabled || buying) return;
+  if (!button || button.disabled || busy) return;
   const id = button.dataset.item;
-  buying = true;
+  busy = true;
   ++refreshVersion;
   render();
   status.textContent = 'Adding to your bag...';
@@ -78,12 +81,29 @@ list.addEventListener('click', async event => {
     // Reload current affordability after another tab spends gold or changes level.
     try { state = await requestShop(); } catch { state = null; }
   } finally {
-    buying = false;
+    busy = false;
     render();
     // Preserve keyboard position after rebuilding the purchased row.
     const next = list.querySelector(`button[data-item="${id}"]`);
     if (next && !next.disabled) next.focus({ preventScroll: true });
     else list.closest('.shop-shelf').focus({ preventScroll: true });
+  }
+});
+testGoldButton.addEventListener('click', async () => {
+  if (testGoldButton.disabled || busy) return;
+  busy = true;
+  ++refreshVersion;
+  render();
+  status.textContent = 'Adding test gold...';
+  try {
+    state = await requestShop('addTestGold');
+    status.textContent = `${TEST_GOLD_AMOUNT} test gold added!`;
+  } catch (error) {
+    status.textContent = error.message;
+    try { state = await requestShop(); } catch { state = null; }
+  } finally {
+    busy = false;
+    render();
   }
 });
 document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
@@ -95,13 +115,13 @@ document.querySelectorAll('[data-filter]').forEach(button => button.addEventList
 const relevant = [KEY, SHOP_KEY, PET_BONUS_XP_KEY, PET_XP_BASELINE_KEY];
 if (globalThis.chrome?.runtime?.id) {
   chrome.storage.onChanged.addListener(changes => {
-    if (relevant.some(key => key in changes) && !buying) refresh();
+    if (relevant.some(key => key in changes) && !busy) refresh();
   });
 } else {
   window.addEventListener('storage', event => {
-    if ((event.key === null || relevant.includes(event.key)) && !buying) refresh();
+    if ((event.key === null || relevant.includes(event.key)) && !busy) refresh();
   });
 }
-window.addEventListener('focus', () => { if (!buying) refresh(); });
+window.addEventListener('focus', () => { if (!busy) refresh(); });
 render();
 refresh();

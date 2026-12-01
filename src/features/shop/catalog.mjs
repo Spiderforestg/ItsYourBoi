@@ -1,6 +1,7 @@
 import { getPetProgress } from '../pet-home/pet-progress.mjs';
 
 export const SHOP_KEY = 'boiShopV1';
+export const TEST_GOLD_AMOUNT = 100;
 export const ITEMS = [
   { id: 'apple', name: 'Crisp apple', category: 'food', price: 5, level: 1, description: 'A crunchy little treat.', icon: 'apple' },
   { id: 'tee', name: 'Everyday tee', category: 'clothes', price: 20, level: 1, description: 'Comfy clothes for focus days.', icon: 'tee' },
@@ -15,11 +16,19 @@ export const ITEMS = [
 ];
 const whole = value => Number.isSafeInteger(value) && value >= 0 ? value : 0;
 export function normalizeShop(saved) {
-  return { spent: whole(saved?.spent), inventory: Object.fromEntries(ITEMS.map(item => [item.id, whole(saved?.inventory?.[item.id])])) };
+  return {
+    spent: whole(saved?.spent),
+    testGold: whole(saved?.testGold),
+    inventory: Object.fromEntries(ITEMS.map(item => [item.id, whole(saved?.inventory?.[item.id])])),
+  };
 }
 export function shopView(focusMinutes, bonusXP, baseline, saved) {
   const shop = normalizeShop(saved);
-  return { ...shop, gold: Math.max(0, whole(focusMinutes) - shop.spent), level: getPetProgress(focusMinutes, bonusXP, baseline).level };
+  return {
+    ...shop,
+    gold: Math.max(0, whole(focusMinutes) - shop.spent + shop.testGold),
+    level: getPetProgress(focusMinutes, bonusXP, baseline).level,
+  };
 }
 export function purchaseItem(id, focusMinutes, bonusXP, baseline, saved) {
   const item = ITEMS.find(item => item.id === id);
@@ -28,7 +37,7 @@ export function purchaseItem(id, focusMinutes, bonusXP, baseline, saved) {
   if (view.level < item.level) throw new Error(`Unlocks at level ${item.level}.`);
   if (item.category !== 'food' && view.inventory[id]) throw new Error('You already own this item.');
   if (view.gold < item.price) throw new Error('Not enough gold. Complete a focus session to earn more.');
-  return { spent: view.spent + item.price, inventory: { ...view.inventory, [id]: view.inventory[id] + 1 } };
+  return { spent: view.spent + item.price, testGold: view.testGold, inventory: { ...view.inventory, [id]: view.inventory[id] + 1 } };
 }
 
 export function consumeFood(id, saved) {
@@ -38,4 +47,22 @@ export function consumeFood(id, saved) {
   if (!shop.inventory[id]) throw new Error(`You’re out of ${item.name.toLowerCase()}.`);
   shop.inventory[id]--;
   return shop;
+}
+
+export function applyShopAction(action, itemId, focusMinutes, bonusXP, baseline, saved) {
+  switch (action) {
+    case 'read':
+      return saved;
+    case 'buy':
+      return purchaseItem(itemId, focusMinutes, bonusXP, baseline, saved);
+    case 'feed':
+      return consumeFood(itemId, saved);
+    case 'addTestGold': {
+      const shop = normalizeShop(saved);
+      shop.testGold += TEST_GOLD_AMOUNT;
+      return shop;
+    }
+    default:
+      throw new Error('Unknown shop action.');
+  }
 }

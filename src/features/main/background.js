@@ -1,4 +1,4 @@
-import { SHOP_KEY, shopView, purchaseItem, consumeFood } from '../shop/catalog.mjs';
+import { SHOP_KEY, shopView, applyShopAction } from '../shop/catalog.mjs';
 import { PET_BONUS_XP_KEY, PET_XP_BASELINE_KEY } from '../pet-home/pet-progress.mjs';
 import { KEY, MODES, initialState, settle, transition } from '../pomodoro/timer.mjs';
 
@@ -36,7 +36,6 @@ async function update(action) {
   return state;
 }
 async function updateShop(message) {
-  if (!['read', 'buy', 'feed'].includes(message.action)) throw new Error('Unknown shop action.');
   const timer = settle(await loadState()).state;
   const local = await chrome.storage.local.get([SHOP_KEY, PET_BONUS_XP_KEY, PET_XP_BASELINE_KEY]);
   const bonus = local[PET_BONUS_XP_KEY];
@@ -47,11 +46,7 @@ async function updateShop(message) {
     // Copy the old synced bag on first use. Later changes are local to this device.
     saved = (await chrome.storage.sync.get(SHOP_KEY))[SHOP_KEY];
   }
-  if (message.action === 'buy') {
-    saved = purchaseItem(message.itemId, timer.focusMinutes, bonus, baseline, saved);
-  } else if (message.action === 'feed') {
-    saved = consumeFood(message.itemId, saved);
-  }
+  saved = applyShopAction(message.action, message.itemId, timer.focusMinutes, bonus, baseline, saved);
   if (message.action !== 'read' || (needsMigration && saved !== undefined)) {
     await chrome.storage.local.set({ [SHOP_KEY]: saved });
   }

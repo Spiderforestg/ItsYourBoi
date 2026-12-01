@@ -63,6 +63,8 @@ item list or use the category filters. Completed focus earns **1 gold per minute
 existing completed focus minutes count too. Test XP changes pet level but earns no
 gold. Each item shows its price and required level. Purchases deduct gold and save
 to your bag; clothes and hats can be owned once, while food can be bought repeatedly.
+Use **+100 TEST GOLD** next to the Shop balance to add spendable gold without
+changing focus time or pet level. Test gold is saved locally.
 
 Open **FEED** and drag food from the bag onto your owl. You can also select a
 food item and then select the owl. Each feeding uses one item from the bag.

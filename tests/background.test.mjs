@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SHOP_KEY } from '../src/features/shop/catalog.mjs';
+import { SHOP_KEY, TEST_GOLD_AMOUNT } from '../src/features/shop/catalog.mjs';
 import { KEY, initialState } from '../src/features/pomodoro/timer.mjs';
 
 test('worker restores an expired session once, persists actions, and serializes messages', async () => {
@@ -77,5 +77,13 @@ test('worker restores an expired session once, persists actions, and serializes 
   syncSaved[KEY].focusMinutes = 100;
   assert.equal((await shop()).shop.gold, 55);
   assert.equal((await shop()).shop.level, 2);
+  await Promise.all([shop('addTestGold'), shop('addTestGold')]);
+  const grant = await shop();
+  assert.equal(grant.shop.gold, 55 + 2 * TEST_GOLD_AMOUNT);
+  assert.equal(grant.shop.level, 2);
+  assert.equal(syncSaved[KEY].focusMinutes, 100);
+  assert.equal((await shop('buy', 'apple')).shop.gold, grant.shop.gold - 5);
+  assert.equal((await shop('feed', 'apple')).shop.gold, grant.shop.gold - 5);
+  assert.equal((await shop()).shop.gold, grant.shop.gold - 5);
   delete globalThis.chrome;
 });

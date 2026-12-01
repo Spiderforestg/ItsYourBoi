@@ -1,10 +1,12 @@
 .feed-heading, .feed-bag { padding: 8px 16px; background: #f9f5e7; }
-.feed-heading { background: #e0e7cf; }
+.feed-heading { border-bottom: 3px solid var(--ink); }
 .feed-heading h1, .feed-bag h2 { margin: 0; font-weight: normal; }
 .feed-heading h1 { overflow: hidden; font-size: 28px; text-overflow: ellipsis; white-space: nowrap; }
 .feed-heading p, .feed-bag p { margin: 8px 0 0; line-height: 1.15; }
-.feed-home .pet-stage { min-height: 144px; }
-.feed-bag { min-height: 0; overflow-y: auto; border-top: 3px solid var(--ink); }
+.feed-home .pet-room { height: auto; min-height: 367px; }
+/* Keep the window above the floor as the food bag changes height. */
+.feed-home .pet-stage { flex: none; height: 208px; }
+.feed-bag { flex: 1; min-height: 0; overflow-y: auto; border-top: 3px solid var(--ink); }
 .feed-bag h2 { font-size: 22px; }
 .feed-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
 .feed-items:has(> li:not([hidden])) { margin-top: 8px; }
@@ -17,6 +19,4 @@
 .feed-shop-link:hover { background: #c4d9ae; }
 #feed-status { min-height: 18px; color: #586a4b; }
 #feed-status:empty { min-height: 0; margin: 0; }
-#feed-target:is([data-drop-ready], [data-drop-over]) { outline: 2px dashed #627c4f; outline-offset: 4px; }
-#feed-target[data-drop-over] { background: #d7e6c766; }
 #feed-target canvas { pointer-events: none; }

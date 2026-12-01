@@ -1,8 +1,9 @@
 .shop-room { background: #f9f5e7; }
-.shop-heading { padding: 8px 12px; background: #e0e7cf; border-bottom: 3px solid var(--ink); }
+.shop-heading { padding: 8px 12px; border-bottom: 3px solid var(--ink); }
 .shop-title-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 h1 { margin: 0; font-size: 30px; font-weight: normal; }
-.shop-stats { display: flex; align-items: center; gap: 16px; margin-top: 8px; }
+.shop-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 8px; }
+#shop-test-gold { display: block; margin-left: auto; }
 #shop-level { margin: 0; font-size: 20px; }
 .gold-balance { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 18px; }
 .shop-toolbar { padding: 10px 10px 8px; border-bottom: 2px solid #d8d4bf; }

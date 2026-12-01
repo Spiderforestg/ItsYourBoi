@@ -68,16 +68,16 @@ function renderBag() {
     button.setAttribute('aria-disabled', String(feeding));
   }
   empty.hidden = !bag || food.some(item => bag.inventory[item.id] > 0);
-  target.toggleAttribute('data-drop-ready', !feeding && Boolean(selected || dragged));
 }
 
 for (const item of food) {
   const row = document.createElement('li');
   const button = document.createElement('button');
   const count = document.createElement('span');
+  const art = illustration(item);
   button.className = 'feed-item';
   button.type = 'button';
-  button.append(illustration(item), item.name, count);
+  button.append(art, item.name, count);
   button.addEventListener('click', () => {
     if (feeding || !bag?.inventory[item.id]) return;
     selected = selected === item.id ? undefined : item.id;
@@ -89,11 +89,10 @@ for (const item of food) {
     dragged = item.id;
     event.dataTransfer.effectAllowed = 'move';
     event.dataTransfer.setData('text/plain', dragged);
-    target.setAttribute('data-drop-ready', '');
+    event.dataTransfer.setDragImage(art, art.offsetWidth / 2, art.offsetHeight / 2);
   });
   button.addEventListener('dragend', () => {
     dragged = undefined;
-    delete target.dataset.dropOver;
     renderBag();
   });
   row.hidden = true;
@@ -161,13 +160,10 @@ target.addEventListener('dragover', event => {
   if (!dragged || feeding) return;
   event.preventDefault();
   event.dataTransfer.dropEffect = 'move';
-  target.setAttribute('data-drop-over', '');
 });
-target.addEventListener('dragleave', () => { delete target.dataset.dropOver; });
 target.addEventListener('drop', event => {
   if (!dragged) return;
   event.preventDefault();
-  delete target.dataset.dropOver;
   if (event.dataTransfer.getData('text/plain') === dragged) feed(dragged);
 });
 
