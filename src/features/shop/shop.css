@@ -27,6 +27,5 @@ h1 { margin: 0; font-size: 30px; font-weight: normal; }
 .item-card[data-locked="true"] .item-art { filter: grayscale(1); }
 .item-card[data-locked="true"] .item-level { color: #854a37; }
 .inventory-note { margin: 0; padding: 8px 10px; border-top: 2px solid #d8d4bf; color: #686c58; font-size: 16px; line-height: 1.1; }
-.shop-home > .menus { flex-shrink: 0; }
 .shop-home :is(.home-icon, .shop-icon) { margin-top: 8px; }
 .shop-home :is(button, .shop-shelf):focus-visible { outline: 3px solid #287b88; outline-offset: -3px; }

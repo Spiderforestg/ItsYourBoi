@@ -7,6 +7,8 @@
   <link rel="stylesheet" href="../pet-home/pet-home.css">
   <link rel="stylesheet" href="fun-things.css">
   <script type="module" src="fun-things.js"></script>
+  <link rel="stylesheet" href="../main/navigation.css">
+  <script type="module" src="../main/navigation.js"></script>
 </head>
 <body>
   <main class="home">
@@ -38,15 +40,7 @@
         <div class="snake-actions"><button class="brick-start" type="button">START</button><button class="brick-pause" type="button" disabled>PAUSE</button></div>
       </section>
     </section>
-    <nav class="menus" aria-label="Main navigation">
-      <a href="../pet-home/pet-home.html"><span class="menu-icon home-icon" aria-hidden="true"></span><span>HOME</span></a>
-      <a href="../pomodoro/pomodoro.html"><span class="menu-icon clock-icon" aria-hidden="true"></span><span>FOCUS</span></a>
-      <a href="../todo/todo.html"><span class="menu-icon task-icon" aria-hidden="true"></span><span>TASKS</span></a>
-      <a href="../feed/feed.html"><span class="menu-icon food-icon" aria-hidden="true"></span><span>FEED</span></a>
-      <button type="button" disabled aria-label="Dress up (coming soon)" title="着せ替え：準備中"><span class="menu-icon dress-icon" aria-hidden="true"></span><span>DRESS</span></button>
-      <a href="fun-things.html" aria-current="page"><span class="menu-icon fun-icon" aria-hidden="true"></span><span class="fun-label">FUN<br>THINGS</span></a>
-      <a href="../../../index.html"><span class="menu-icon start-icon" aria-hidden="true">←</span><span>START</span></a>
-    </nav>
+    <nav class="main-menu" aria-label="Main navigation" data-page="games" hidden></nav>
   </main>
 </body>
 </html>

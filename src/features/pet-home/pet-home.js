@@ -1,4 +1,5 @@
 import { SHOP_KEY, shopView } from '../shop/catalog.mjs';
+import '../main/navigation.js';
 import { drawOwlPose, owlSpriteUrl, startOwlIdle } from './pet-art.mjs';
 import { getRoomScene } from './room-scene.mjs';
 import { DEFAULT_PET_COLOR, DEFAULT_PET_SECONDARY_COLOR, PET_COLOR_KEY, PET_SECONDARY_COLOR_KEY, PET_COLORS, recolorPetPixels } from './pet-appearance.mjs';
@@ -14,6 +15,7 @@ const xpDetail = document.querySelector('.xp-detail');
 const petProgress = document.querySelector('.pet-progress');
 const petStage = document.querySelector('.pet-stage');
 const focusWidget = document.querySelector('.focus-widget');
+const roomLinks = document.querySelectorAll('.main-menu :is([data-destination="home"], [data-destination="focus"])');
 let shopData;
 let prototypeXP = 0;
 let focusBaseline = 0;
@@ -24,18 +26,18 @@ function selectRoomView(view) {
   petProgress.hidden = showingFocus;
   petStage.hidden = showingFocus;
   focusWidget.hidden = !showingFocus;
-  document.querySelectorAll('.home-menus [data-view]').forEach(link => {
-    if (link.dataset.view === view) link.setAttribute('aria-current', 'page');
+  roomLinks.forEach(link => {
+    if (link.dataset.destination === view) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
   if (!showingFocus) refreshProgress();
 }
 
-document.querySelectorAll('.home-menus [data-view]').forEach(link => {
+roomLinks.forEach(link => {
   link.addEventListener('click', event => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    selectRoomView(link.dataset.view);
+    selectRoomView(link.dataset.destination);
   });
 });
 

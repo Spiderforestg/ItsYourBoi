@@ -35,6 +35,7 @@ h2 { margin: 0; font-size: 16px; font-weight: normal; letter-spacing: 0.5px; }
 .activity-title { font-size: 22px; }
 .activity-description { color: #686c58; font-size: 16px; line-height: 1.1; }
 .activity-arrow { position: absolute; top: 9px; right: 10px; color: #686c58; font-size: 20px; }
+.start-page > .main-menu { margin-top: 22px; }
 .start-footer { margin-top: 22px; color: #686c58; font-size: 16px; text-align: center; }
 .start-footer > p { margin: 0 0 10px; letter-spacing: 0.5px; }
 .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }

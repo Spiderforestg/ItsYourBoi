@@ -1,0 +1,56 @@
+@font-face {
+  font-family: "m5x7";
+  src: url("../../assets/fonts/m5x7.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.main-menu {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 322px;
+  flex-shrink: 0;
+  margin: 0 auto;
+  border: 3px solid #454b3f;
+  box-shadow: 4px 4px 0 #c5bea8;
+  background: #f9f5e7;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color: #343b36;
+  font: bold 16px/1 "m5x7", monospace;
+}
+.main-menu:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+.main-menu a {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: 16px 32px;
+  justify-items: center;
+  align-items: start;
+  gap: 4px;
+  min-width: 0;
+  padding: 5px 2px;
+  border-right: 1px solid #d8d4bf;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+.main-menu a:last-child { border-right: 0; }
+.main-menu a[aria-current="page"] { background: #d7e6c7; box-shadow: inset 0 4px 0 #627c4f; }
+.main-menu a:hover { background: #f2e4b9; }
+.main-menu a:active { background: #ded0a6; }
+.main-menu a:focus-visible { outline: 3px solid #287b88; outline-offset: -3px; }
+.main-menu-icon {
+  width: 16px;
+  height: 16px;
+  background: url("../../assets/ItsYourIcons.png") no-repeat 0 0 / 48px 48px;
+}
+[data-destination="focus"] .main-menu-icon { background-position: -16px 0; }
+[data-destination="todo"] .main-menu-icon { background-position: -32px 0; }
+[data-destination="shop"] .main-menu-icon { background-position: 0 -16px; }
+[data-destination="feed"] .main-menu-icon { background-position: -16px -16px; }
+[data-destination="flashcards"] .main-menu-icon { background-position: -32px -16px; }
+[data-destination="games"] .main-menu-icon { background-position: 0 -32px; }
+[data-destination="start"] .main-menu-icon { background-position: -16px -32px; }
