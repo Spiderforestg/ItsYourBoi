@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=350, initial-scale=1">
+  <title>Memory Match · It's Your Boi</title>
+  <link rel="stylesheet" href="../../pet-home/pet-home.css">
+  <link rel="stylesheet" href="memory-match.css">
+</head>
+<body>
+  <main class="memory-page">
+    <section class="game-shell" aria-labelledby="game-title">
+      <header class="memory-heading">
+        <a class="game-back" href="../fun-things.html">← GAMES</a>
+        <h1 id="game-title">MEMORY MATCH</h1>
+        <span class="game-type">STUDY</span>
+      </header>
+      <p class="intro">Match each flashcard title to its description.</p>
+
+      <div class="setup-panel">
+        <label for="set-select">Choose a flashcard set</label>
+        <select id="set-select"></select>
+        <button class="primary-button" id="start-button" type="button">START GAME <span aria-hidden="true">→</span></button>
+        <p class="status" id="setup-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <section class="score-bar" aria-label="Game progress">
+        <span>PAIRS <strong id="pairs-count">0/0</strong></span>
+        <span>MOVES <strong id="moves-count">0</strong></span>
+      </section>
+
+      <section class="timer-panel" aria-label="Memory match score">
+        <span>CARDS <strong id="cards-count">0</strong></span>
+        <span>TIME <strong id="timer">00:00:00</strong></span>
+        <span>BEST <strong id="best-score">—</strong></span>
+      </section>
+
+      <div class="board" id="game-board" aria-live="polite"></div>
+      <p class="game-status" id="game-status" role="status" aria-live="polite">Choose a set to begin.</p>
+    </section>
+  </main>
+  <script type="module" src="memory-match.js"></script>
+</body>
+</html>
