@@ -67,3 +67,20 @@ and Firefox.
 [Adding an HTML class to an HTML element with JavaScript](https://www.w3schools.com/howto/howto_js_add_class.asp)
 
 [Retrieve values from all types of HTML inputs in JavaScript](https://dev.to/milliemolotov/how-to-retrieve-values-from-all-types-of-html-inputs-in-javascript-3143)
+## Shop
+
+Open **SHOP** from Pet Home to browse clothes, food, and hats. Scroll within the
+item list or use the category filters. Completed focus earns **1 gold per minute**;
+existing completed focus minutes count too. Test XP changes pet level but earns no
+gold. Each item shows its price and required level. Purchases deduct gold and save
+to your bag; clothes and hats can be owned once, while food can be bought repeatedly.
+Use **+100 TEST GOLD** next to the Shop balance to add spendable gold without
+changing focus time or pet level. Test gold is saved locally.
+
+Open **FEED** and drag food from the bag onto your owl. You can also select a
+food item and then select the owl. Each feeding uses one item from the bag.
+
+The extension stores the bag and spending in local Chrome storage. It copies any
+previously synced purchases on first use. Focus totals still use the timer’s
+sync storage. The web preview uses local storage and Web Locks to serialize bag
+changes between tabs. Reload the extension after updating.

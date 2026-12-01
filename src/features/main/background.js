@@ -1,3 +1,5 @@
+import { SHOP_KEY, shopView, applyShopAction } from '../shop/catalog.mjs';
+import { PET_BONUS_XP_KEY, PET_XP_BASELINE_KEY } from '../pet-home/pet-progress.mjs';
 import { KEY, MODES, initialState, settle, transition } from '../pomodoro/timer.mjs';
 import { createRadioPlayer } from './music/radio-player.mjs';
 
@@ -85,6 +87,23 @@ async function update(action) {
   }
   return state;
 }
+async function updateShop(message) {
+  const timer = settle(await loadState()).state;
+  const local = await chrome.storage.local.get([SHOP_KEY, PET_BONUS_XP_KEY, PET_XP_BASELINE_KEY]);
+  const bonus = local[PET_BONUS_XP_KEY];
+  const baseline = local[PET_XP_BASELINE_KEY];
+  let saved = local[SHOP_KEY];
+  const needsMigration = saved === undefined;
+  if (needsMigration) {
+    // Copy the old synced bag on first use. Later changes are local to this device.
+    saved = (await chrome.storage.sync.get(SHOP_KEY))[SHOP_KEY];
+  }
+  saved = applyShopAction(message.action, message.itemId, timer.focusMinutes, bonus, baseline, saved);
+  if (message.action !== 'read' || (needsMigration && saved !== undefined)) {
+    await chrome.storage.local.set({ [SHOP_KEY]: saved });
+  }
+  return shopView(timer.focusMinutes, bonus, baseline, saved);
+}
 chrome.runtime.onMessage.addListener((message, sender, respond) => {
   if (sender.id !== chrome.runtime.id) return;
   if (message?.target === 'radio') {
@@ -94,8 +113,12 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
     });
     return true;
   }
-  if (message?.target !== 'pomodoro') return;
-  enqueue(() => update(message.action)).then(state => respond({ state }), error => respond({ error: error.message }));
+  // Timer and Shop actions run in the same queue to keep their saved state consistent.
+  if (message?.target === 'pomodoro') {
+    enqueue(() => update(message.action)).then(state => respond({ state }), error => respond({ error: error.message }));
+  } else if (message?.target === 'shop') {
+    enqueue(() => updateShop(message)).then(shop => respond({ shop }), error => respond({ error: error.message }));
+  } else return;
   return true;
 });
 chrome.alarms.onAlarm.addListener(alarm => {
