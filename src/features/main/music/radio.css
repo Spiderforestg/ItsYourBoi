@@ -16,7 +16,7 @@
   --ink: #454b3f;
 }
 * { box-sizing: border-box; }
-body { min-width: 0; height: 100%; margin: 0; padding: 10px; }
+body { min-width: 0; height: 100%; margin: 0; padding: 10px; font: inherit; }
 button, input { font: inherit; }
 .radio-menu { display: grid; gap: 12px; }
 .radio-heading { display: flex; align-items: center; gap: 8px; }

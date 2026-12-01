@@ -1,3 +1,9 @@
+body,
+button,
+input {
+    font-family: "m5x7", monospace;
+}
+
 #todo-table {
     display: grid;
     justify-content: center;
