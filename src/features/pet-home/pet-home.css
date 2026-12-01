@@ -183,6 +183,16 @@ body { width: 100%; margin: 0; }
 .food-icon::after { content: ""; position: absolute; left: 6px; top: 5px; width: 4px; height: 4px; background: #8aa173; box-shadow: 7px 0 0 #8aa173, 3px -4px 0 #8aa173; }
 .dress-icon { border: 0; background: var(--ink); clip-path: polygon(25% 8%, 40% 8%, 40% 20%, 60% 20%, 60% 8%, 75% 8%, 100% 29%, 83% 50%, 75% 42%, 75% 96%, 25% 96%, 25% 42%, 17% 50%, 0 29%); }
 .dress-icon::after { content: ""; position: absolute; inset: 7px 8px 4px; background: #a8bbcd; }
+.home-menus .menu-icon { width: 16px; height: 16px; margin: 0; border: 0; background-image: url("../../assets/ItsYourIcons.png"); background-repeat: no-repeat; background-size: 48px 48px; }
+.home-menus .menu-icon::before, .home-menus .menu-icon::after { content: none; }
+.home-menus .home-icon { background-position: 0 0; }
+.home-menus .clock-icon { background-position: -16px 0; }
+.home-menus .task-icon { background-position: -32px 0; }
+.home-menus .shop-icon { background-position: 0 -16px; }
+.home-menus .food-icon { background-position: -16px -16px; }
+.home-menus .flashcards-icon { background-position: -32px -16px; }
+.home-menus .fun-icon { background-position: 0 -32px; }
+.home-menus .start-icon { background-position: -16px -32px; font-size: 0; }
 a:focus-visible { outline: 3px solid #287b88; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) {
   .pet, .pet-interact[data-reaction] { animation: none; }
