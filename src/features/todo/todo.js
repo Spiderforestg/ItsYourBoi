@@ -5,19 +5,36 @@ import { todoItem } from './todo-item-class.js';
 import { saveArrayToLocalStorage, loadArrayFromLocalStorage } from '../../utils/syncStorage.js';
 
 // Import error handler util
-import { logError } from '../../utils/errors.js';
+import { logConsoleError } from '../../utils/errors.js';
+
+// Import random ID generator
+import { createTodoId } from '../../utils/hash.js';
+
+// Import XP key to save to and load from localStorage
+import { PET_BONUS_XP_KEY } from '../pet-home/pet-progress.mjs';
 
 // Create an array to hold the To-do items
 const todoArray = [];
 
+// Declare variables for EXP
+const XP_TODO_VALUES = [5, 10, 15];
+
 try {
-    loadArrayFromLocalStorage("todoList").forEach(element => {
-        // Push only objects of class "todoItem" into the array
-        const newTodoItem = new todoItem(element.name, element.difficulty);
-        todoArray.push(newTodoItem);
-    });
+    const holdArray = loadArrayFromLocalStorage("todoList");
+
+    console.log(`loading from LocalStorage:`);
+    console.log(holdArray);
+
+    if (holdArray && holdArray.length > 0) {
+        holdArray.forEach(element => {
+            // Push only objects of class "todoItem" into the array
+            const newTodoItem = new todoItem(element.id, element.name, element.difficulty);
+            todoArray.push(newTodoItem);
+        });
+    }
 }
 catch (err) {
+    logConsoleError(err);
     console.log("Todo List is empty");
 }
 
@@ -35,9 +52,15 @@ document.getElementById('name')
         })
 
 // Add EventListeners to Radio buttons and hide radio elements
-initializeRadioButton('easy-button','easy');
-initializeRadioButton('medium-button','medium');
-initializeRadioButton('hard-button','hard');
+const RADIO_BUTTON_VALUES_ARRAY = [
+    ['easy-button', 'easy'],
+    ['medium-button', 'medium'],
+    ['hard-button', 'hard']
+];
+console.log((RADIO_BUTTON_VALUES_ARRAY));
+RADIO_BUTTON_VALUES_ARRAY.forEach(element => {
+    initializeRadioButton(element[0], element[1]);
+});
 
 // Add Event Listener to clear To-do list
 document.getElementById('clear-list-button')
@@ -55,12 +78,15 @@ displayTodoList();
 function addItem(event) {
     // Get values from form
     try {
+        const id = createTodoId();
+
+        console.log(`addItem id: ${id}`);
         const nameValue = document.getElementById('name').value;
         const radioValue = document.querySelector('input[name="difficulty"]:checked')?.value || null;
         
         // DEBUG: Log form responses
-        debugLogConsole(nameValue);
-        debugLogConsole(radioValue);
+        // console.log(nameValue);
+        // console.log(radioValue);
 
         if (!nameValue || !radioValue) {
             throw new Error("Required inputs missing");
@@ -70,14 +96,14 @@ function addItem(event) {
         clearErrorMessage('form-error');
 
         // Push a new todoItem to the array and save it to localStorage
-        const newTodoItem = new todoItem(nameValue, radioValue);
+        const newTodoItem = new todoItem(id, nameValue, radioValue);
         todoArray.push(newTodoItem);
 
-        debugLogConsole(todoArray);
+        // console.log(todoArray);
 
         saveArrayToLocalStorage('todoList', todoArray);
 
-        debugLogConsole(loadArrayFromLocalStorage('todoList'));
+        console.log(loadArrayFromLocalStorage('todoList'));
 
         // Clear the input field and reset radio value
         document.getElementById('name').value = '';
@@ -91,7 +117,7 @@ function addItem(event) {
         displayTodoList();
     }
     catch (err) {
-        logError(err);
+        logConsoleError(err);
 
         displayErrorMessage('form-error', "Required inputs missing");
     }
@@ -119,39 +145,54 @@ function displayTodoList() {
 
     todoTableElement.innerHTML = `
     <tr class="todo-row">
-      <td class="todo-header" class="todo-name">Name</td>
-      <td class="todo-header" class="todo-difficulty">Difficulty</td>
-      <td class="todo-header" class="todo-completed">Completed</td>
+      <td class="todo-header" "todo-completed">Completed</td>
+      <td class="todo-header" "todo-name">Name</td>
+      <td class="todo-header" "todo-difficulty">Difficulty</td>
     </tr>
     `
-    // Loop through the To-do list array and add it to the HTML
-    todoArray.forEach(item => {
-        const todoItemElement = document.createElement('tr');
-        todoItemElement.classList.add('todo-row');
+    // Loop through the To-do list array and add it to the HTML (AI-assisted)
+    todoArray.forEach((item, index) => {
+        const row = document.createElement('tr');
+        row.className = 'todo-row';
 
-        // Draws a line through items that are completed
+        const completedCheckboxCell = document.createElement('td');
+        completedCheckboxCell.className = 'todo-completed';
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.className = 'todo-item-checkbox';
+        checkbox.id = item.id;
+        checkbox.checked = Boolean(item.completed);
+        initializeCheckbox(checkbox);
+
+        completedCheckboxCell.appendChild(checkbox);
+
+        const nameCell = document.createElement('td');
+        nameCell.className = 'todo-name';
+        nameCell.textContent = item.name; // Safely rendered as text
+
+        const difficultyCell = document.createElement('td');
+        difficultyCell.className = 'todo-difficulty';
+        difficultyCell.textContent = item.difficulty; // Safely rendered as text
+
+        const completedDeleteCell = document.createElement('td');
+        completedDeleteCell.className = 'todo-delete';
+
+        const deleteButtonElement = document.createElement('button');
+        deleteButtonElement.textContent = 'Del';
+        deleteButtonElement.className = 'todo-delete-button';
+        deleteButtonElement.id = item.id;
+        initializeDeleteButton(deleteButtonElement);
+
+        completedDeleteCell.append(deleteButtonElement);
+
+        row.append(completedCheckboxCell, nameCell, difficultyCell, completedDeleteCell);
+
         if (item.completed) {
-            todoItemElement.classList.add('completed-row');
+            row.classList.add('completed-row');
         }
-        
-        let htmlString = `
-            <td class="todo-name">
-                ${item.name}
-            </td>
-            <td class="todo-difficulty">
-                ${item.difficulty}
-            </td>
-            <td class="todo-completed">
-        `;
 
-        if (item.completed) {
-            htmlString += `Yes</td>`;
-        }
-        else htmlString += `No</td>`;
-        
-        todoItemElement.innerHTML = htmlString;
-
-        todoTableElement.appendChild(todoItemElement);
+        todoTableElement.appendChild(row);
     });
 }
 
@@ -197,6 +238,70 @@ function clearButtonsBackground() {
     });
 }
 
+/**
+ * INITIALIZE CHECKBOX
+ * Adds event listener to the checkbox to update completion status of todo item
+ */
+function initializeCheckbox(checkbox, checked=false) {
+    checkbox.addEventListener('change', handleCheckboxChange);
+}
+function handleCheckboxChange(event) {
+    const checkbox = event.target;
+    const isChecked = checkbox.checked;
+
+    console.log(`Checkbox id: '${checkbox.id}'`);
+
+    if (isChecked) {
+        const index = todoArray.findIndex(item => item.id == checkbox.id);
+        todoArray[index].changeCompletionStatus();
+        awardXp(todoArray[index].difficulty);
+
+        todoArray.splice(index,1);
+        
+        saveArrayToLocalStorage("todoList", todoArray);
+    }
+    displayTodoList();
+}
+
+function awardXp(difficulty) {
+    const CURRENT_XP = JSON.parse(localStorage.getItem(PET_BONUS_XP_KEY));
+    let xpReward = 0;
+    switch (difficulty) {
+        case 'Easy':
+            xpReward = XP_TODO_VALUES[0];
+            break;
+        case 'Medium':
+            xpReward = XP_TODO_VALUES[1];
+            break;
+        case 'Hard':
+            xpReward = XP_TODO_VALUES[2];
+            break;
+        default:
+            xpReward = 0;
+            break;
+    };
+    // console.log(`Awarding ${xpReward} XP...`);
+
+    // Set total XP to localStorage
+    localStorage.setItem(PET_BONUS_XP_KEY, CURRENT_XP + xpReward);
+
+    // console.log(localStorage.getItem(PET_BONUS_XP_KEY));
+}
+
+function initializeDeleteButton(button) {
+    button.addEventListener('click', deleteItem);
+}
+function deleteItem(event) {
+    const button = event.target;
+    const index = todoArray.findIndex(item => item.id == button.id);
+    todoArray.splice(index,1);
+    saveArrayToLocalStorage("todoList", todoArray);
+
+    displayTodoList();
+}
+
+
+
 // DEBUG TESTS
 
 /**
@@ -212,12 +317,8 @@ listArray.push(item3);*/
 /**
  * Check console to view array details
  */
-//debugLogConsole(listArray);
+//console.log(listArray);
 
-function debugLogConsole(message) {
-    console.log(message);
-}
-
-function debugCompletedItem() {
-    todoArray[0].changeCompletionStatus();
-}
+// function debugCompletedItem() {
+//     todoArray[0].changeCompletionStatus();
+// }
