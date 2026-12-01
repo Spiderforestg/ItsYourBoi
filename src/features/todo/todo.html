@@ -7,9 +7,8 @@
   <title>Tasks | It's Your Boi</title>
   <link href="../../css/main.css" rel="stylesheet">
   <link href="../../css/todo.css" rel="stylesheet">
+  <link rel="stylesheet" href="pet-home.css">
   <script src="todo.js" type="module"></script>
-  <link rel="stylesheet" href="../main/navigation.css">
-  <script type="module" src="../main/navigation.js"></script>
 </head>
 
 <body>
@@ -47,14 +46,31 @@
         <input id="clear-list-button" type="button" value="Clear List">
         <br>
 
+        <div class="outer">
+          <div class="popup">
+            <h2>Delete this task?</h2>
+            <br>
+            <button id="delete-no">No</button>
+            <button id="delete-yes">Yes</button>
+          </div>
+        </div>
+
         <span id="form-error"></span>
       </form>
     </section>
+
+    <nav class="menus home-menus" aria-label="Main navigation">
+      <a href="../pet-home/pet-home.html" data-view="home" aria-current="page"><span class="menu-icon home-icon" aria-hidden="true"></span><span>HOME</span></a>
+      <a href="../pomodoro/pomodoro.html" data-view="focus"><span class="menu-icon clock-icon" aria-hidden="true"></span><span>FOCUS</span></a>
+      <a href="todo.html" data-view="tasks"><span class="menu-icon task-icon" aria-hidden="true"></span><span>TASKS</span></a>
+      <button type="button" disabled aria-label="Shop (coming soon)" title="Shop: coming soon"><span class="menu-icon shop-icon" aria-hidden="true"></span><span>SHOP</span></button>
+      <button type="button" disabled aria-label="Feed (coming soon)" title="ごはん：準備中"><span class="menu-icon food-icon" aria-hidden="true"></span><span>FEED</span></button>
+      <button type="button" disabled aria-label="Dress up (coming soon)" title="着せ替え：準備中"><span class="menu-icon dress-icon" aria-hidden="true"></span><span>DRESS</span></button>
+      <a href="../fun-things/fun-things.html"><span class="menu-icon fun-icon" aria-hidden="true"></span><span class="fun-label">FUN<br>THINGS</span></a>
+      <a href="../../../index.html"><span class="menu-icon start-icon" aria-hidden="true">←</span><span>START</span></a>
+    </nav>
   </main>
 
-
-
-  <nav class="main-menu" aria-label="Main navigation" data-page="todo" hidden></nav>
   <footer>
     <img alt="Logo Img" src="../../assets/icon.svg" id="logo">
     <div id="credits">

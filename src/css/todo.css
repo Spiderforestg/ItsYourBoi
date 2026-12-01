@@ -76,4 +76,22 @@
         color: red;
         text-align: center;
     }
-}   
+}
+
+.outer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 400px;
+}
+
+.popup {
+    background-color: #fafafa;
+    width: 366px;
+    height: 222px;
+    border-radius: 26px;
+    text-align: center;
+    display: none;
+    transition: all 0.5s ease;
+    transition-duration: 1s;
+}

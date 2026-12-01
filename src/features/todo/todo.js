@@ -289,10 +289,26 @@ function awardXp(difficulty) {
 }
 
 function initializeDeleteButton(button) {
-    button.addEventListener('click', deleteItem);
+    button.addEventListener('click', promptDelete);
 }
-function deleteItem(event) {
+function promptDelete(event) {
     const button = event.target;
+
+    let deleteButtonYes = document.getElementById('delete-yes');
+    let deleteButtonNo = document.getElementById('delete-no');
+
+    let popup = document.querySelector('.popup');
+    popup.style.display = "block";
+    
+    deleteButtonYes.addEventListener('click', () => {
+        deleteItem(button);
+        popup.style.display = "none";
+    });
+    deleteButtonNo.addEventListener('click', () => {
+        popup.style.display = "none";
+    });
+}
+function deleteItem(button) {
     const index = todoArray.findIndex(item => item.id == button.id);
     todoArray.splice(index,1);
     saveArrayToLocalStorage("todoList", todoArray);
