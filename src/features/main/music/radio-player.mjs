@@ -7,6 +7,19 @@ const trackFiles = [
   'antenna-after-midnight.mp3',
   'ashes-in-the-coffee-cup.mp3',
   'aurora-on-mute.mp3',
+  'bamboo-shadow-waltz.mp3',
+  'barefoot-in-the-kitchen.mp3',
+  'basement-groove.mp3',
+  'bells-before-sunrise.mp3',
+  'blinds-and-headlights.mp3',
+  'block-party-slow-jam.mp3',
+  'bloom-between-showers.mp3',
+  'blossoms-on-the-pavement.mp3',
+  'blue-below-the-surface.mp3',
+  'breezy-afternoon-terrace.mp3',
+  'brushstrokes-and-rain.mp3',
+  'burnt-sunset-groove.mp3',
+  'butter-and-windowlight.mp3'
 ];
 
 export const RADIO_TRACKS = trackFiles.map(file => ({
