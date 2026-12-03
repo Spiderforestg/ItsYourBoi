@@ -54,7 +54,18 @@ async function loadPet() {
   drawOwl();
 }
 loadPet().catch(error => console.warn('Could not load pet appearance:', error));
-Object.assign(document.querySelector('.window').dataset, getRoomScene(new Date()));
+
+const roomWindow = document.querySelector('.window');
+function updateRoomScene() {
+  Object.assign(roomWindow.dataset, getRoomScene());
+}
+updateRoomScene();
+window.setInterval(() => {
+  if (!document.hidden) updateRoomScene();
+}, 60_000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) updateRoomScene();
+});
 
 function renderBag() {
   if (!bag?.inventory[selected]) selected = undefined;

@@ -1,12 +1,19 @@
+.feed-home .pet-room { height: auto; min-height: 367px; }
 .feed-heading, .feed-bag { padding: 8px 16px; background: #f9f5e7; }
 .feed-heading { border-bottom: 3px solid var(--ink); }
 .feed-heading h1, .feed-bag h2 { margin: 0; font-weight: normal; }
 .feed-heading h1 { overflow: hidden; font-size: 28px; text-overflow: ellipsis; white-space: nowrap; }
 .feed-heading p, .feed-bag p { margin: 8px 0 0; line-height: 1.15; }
-/* Keep the window above the floor as the food bag changes height. */
-.feed-home .pet-stage { flex: none; height: 196px; }
-.feed-home .window { top: 12px; }
-.feed-bag { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: 4px 8px; flex: 1; min-height: 0; overflow-y: auto; border-top: 3px solid var(--ink); }
+.feed-home .pet-stage {
+  --room-day-art: url("../../assets/features/pet-home/room-feed-day.png");
+  --room-night-art: url("../../assets/features/pet-home/room-feed-night.png");
+  flex: none;
+  height: 196px;
+}
+.feed-home .window { top: 12px; height: 62px; }
+.feed-home .window::after { top: 26px; }
+.feed-home :is(.dresser, .radio-button) { pointer-events: none; }
+.feed-bag { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: 4px 8px; flex: 1; padding-block: 4px; border-top: 3px solid var(--ink); }
 .feed-bag h2 { font-size: 22px; }
 .feed-items { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
 .feed-items:not(:has(> li:not([hidden]))) { display: none; }
@@ -21,5 +28,5 @@
 #feed-empty p { margin: 0; }
 .feed-shop-link { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 8px; border: 2px solid var(--ink); background: #d7e6c7; color: inherit; text-decoration: none; }
 .feed-shop-link:hover { background: #c4d9ae; }
-#feed-status { grid-area: 1 / 2; align-self: center; margin: 0; color: #586a4b; }
+#feed-status { grid-area: 1 / 2; align-self: center; margin: 0; overflow-wrap: anywhere; color: #586a4b; }
 #feed-target canvas { pointer-events: none; }

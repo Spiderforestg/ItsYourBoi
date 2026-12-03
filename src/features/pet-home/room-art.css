@@ -1,5 +1,5 @@
 .pet-stage {
-  --room-art: url("../../assets/features/pet-home/room-day.png");
+  --room-art: var(--room-day-art, url("../../assets/features/pet-home/room-day.png"));
   background: #b9cbad;
 }
 
@@ -17,7 +17,7 @@
 }
 
 .pet-stage:has(.window[data-time="night"]) {
-  --room-art: url("../../assets/features/pet-home/room-night.png");
+  --room-art: var(--room-night-art, url("../../assets/features/pet-home/room-night.png"));
   background: #849e9e;
 }
 
