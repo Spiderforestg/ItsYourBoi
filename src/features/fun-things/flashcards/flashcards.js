@@ -8,8 +8,14 @@ const setList = document.querySelector('.set-list');
 const setForm = document.querySelector('.set-form');
 const setNameInput = document.querySelector('#set-name');
 const setStatus = document.querySelector('.set-status');
-const activeSetName = document.querySelector('.active-set-name');
+const activeSetTitle = document.querySelector('.active-set-title');
+const activeSetTitleEditor = document.querySelector('.active-set-title-editor');
+const activeSetTitleInput = document.querySelector('#active-set-title-input');
+const saveSetTitleButton = document.querySelector('.save-set-title-button');
+const cancelSetTitleButton = document.querySelector('.cancel-set-title-button');
+const deleteCurrentSetButton = document.querySelector('.delete-current-set-button');
 const changeSetButton = document.querySelector('.back-to-sets');
+const editSetButton = document.querySelector('.edit-set-button');
 const importButton = document.querySelector('[data-action="import"]');
 const exportButton = document.querySelector('[data-action="export"]');
 const studyButton = document.querySelector('[data-action="study"]');
@@ -164,7 +170,10 @@ function openSet(id) {
   currentSet = sets.find(set => set.id === id);
   if (!currentSet) return;
   cards = currentSet.cards;
-  activeSetName.textContent = currentSet.name;
+  activeSetTitle.textContent = currentSet.name;
+  setEditMode(false);
+  importButton.hidden = true;
+  exportButton.hidden = true;
   setWindow.hidden = true;
   workspace.hidden = false;
   renderCards();
@@ -194,6 +203,80 @@ changeSetButton.addEventListener('click', () => {
   renderSets();
   workspace.hidden = true;
   setWindow.hidden = false;
+});
+
+function setEditMode(editing) {
+  activeSetTitleEditor.hidden = !editing;
+  activeSetTitle.hidden = editing;
+  editSetButton.hidden = editing;
+  studyButton.hidden = editing;
+  saveSetTitleButton.hidden = !editing;
+  cancelSetTitleButton.hidden = !editing;
+  deleteCurrentSetButton.hidden = !editing;
+}
+
+editSetButton.addEventListener('click', () => {
+  if (!currentSet) return;
+  importButton.hidden = false;
+  exportButton.hidden = false;
+  activeSetTitleInput.value = currentSet.name;
+  setEditMode(true);
+  activeSetTitleInput.focus();
+});
+
+activeSetTitleEditor.addEventListener('submit', async event => {
+  event.preventDefault();
+  const name = activeSetTitleInput.value.trim();
+  if (!currentSet || !name) return;
+  if (name === currentSet.name) {
+    setEditMode(false);
+    return;
+  }
+  const previousName = currentSet.name;
+  currentSet.name = name;
+  activeSetTitle.textContent = name;
+  try {
+    await saveSets();
+    renderSets();
+    setEditMode(false);
+  } catch (error) {
+    currentSet.name = previousName;
+    activeSetTitle.textContent = previousName;
+    console.error('Could not rename flashcard set:', error);
+    formStatus.textContent = 'Could not rename your set. Please try again.';
+  }
+});
+
+cancelSetTitleButton.addEventListener('click', () => {
+  activeSetTitleInput.value = currentSet?.name || '';
+  setEditMode(false);
+});
+
+deleteCurrentSetButton.addEventListener('click', async () => {
+  if (!currentSet || !window.confirm(`Delete the ${currentSet.name} flashcard set?`)) return;
+  const deletedSet = currentSet;
+  const setIndex = sets.indexOf(deletedSet);
+  if (setIndex === -1) return;
+  sets.splice(setIndex, 1);
+  try {
+    await saveSets();
+    currentSet = null;
+    renderSets();
+    workspace.hidden = true;
+    setWindow.hidden = false;
+    setStatus.textContent = '';
+    if (!sets.length) {
+      if (extension) {
+        await chrome.storage.sync.remove(STORAGE_KEY);
+      } else {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+    }
+  } catch (error) {
+    sets.splice(setIndex, 0, deletedSet);
+    console.error('Could not delete flashcard set:', error);
+    formStatus.textContent = 'Could not delete your set. Please try again.';
+  }
 });
 
 importButton.addEventListener('click', () => {
