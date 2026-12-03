@@ -177,6 +177,7 @@ function openSet(id) {
   setWindow.hidden = true;
   workspace.hidden = false;
   renderCards();
+  workspace.scrollTop = 0;
 }
 
 setForm.addEventListener('submit', async event => {
