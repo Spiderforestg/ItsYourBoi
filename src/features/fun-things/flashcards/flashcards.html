@@ -30,14 +30,20 @@
         <div class="workspace-links">
           <button class="change-set-button back-to-sets" type="button">← BACK TO SETS</button>
           <div class="workspace-actions">
-            <button class="change-set-button" type="button" data-action="import">IMPORT</button>
-            <button class="change-set-button" type="button" data-action="export">EXPORT</button>
+            <button class="change-set-button edit-set-button" type="button">EDIT</button>
+            <button class="change-set-button" type="button" data-action="import" hidden>IMPORT</button>
+            <button class="change-set-button" type="button" data-action="export" hidden>EXPORT</button>
             <button class="change-set-button" type="button" data-action="study">STUDY</button>
+            <button class="change-set-button save-set-title-button" type="submit" form="active-set-title-editor" hidden>SAVE</button>
+            <button class="change-set-button cancel-set-title-button" type="button" hidden>CANCEL</button>
+            <button class="change-set-button delete-current-set-button" type="button" hidden>DELETE</button>
           </div>
         </div>
         <p class="eyebrow">STUDY TOOL</p>
-        <h1>FLASHCARDS</h1>
-        <p class="intro">Set: <span class="active-set-name"></span></p>
+        <h1 class="active-set-title"></h1>
+        <form class="active-set-title-editor" id="active-set-title-editor" hidden>
+          <input id="active-set-title-input" type="text" aria-label="Flashcard set title" required>
+        </form>
       </header>
 
       <section class="card-panel" aria-labelledby="create-title">

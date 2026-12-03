@@ -138,6 +138,32 @@ body {
   gap: 4px;
 }
 
+.active-set-title-editor {
+  display: block;
+  min-width: 0;
+}
+
+.active-set-title-editor[hidden] {
+  display: none;
+}
+
+.active-set-title-editor input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  color: inherit;
+  background: #fffdf5;
+  font: 20px/1 "m5x7", monospace;
+  box-shadow: inset 2px 2px 0 #e8e2cd;
+}
+
+.active-set-title-editor input:focus-visible {
+  outline: 3px solid #287b88;
+  outline-offset: 2px;
+}
+
 .change-set-button {
   padding: 4px 6px;
   border: 2px solid var(--ink);
@@ -146,6 +172,18 @@ body {
   color: inherit;
   font: 16px/1 "m5x7", monospace;
   cursor: pointer;
+}
+
+.save-set-title-button:hover {
+  background: #c4d9ae;
+}
+
+.workspace-actions button.change-set-button.cancel-set-title-button:hover {
+  background: #d97861 !important;
+}
+
+.delete-current-set-button:hover {
+  background: #a94442;
 }
 
 .transfer-dialog {
