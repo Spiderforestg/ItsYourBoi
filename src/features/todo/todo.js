@@ -12,6 +12,7 @@ import { createTodoId } from '../../utils/hash.js';
 
 // Import XP key to save to and load from localStorage
 import { PET_BONUS_XP_KEY } from '../pet-home/pet-progress.mjs';
+const extension = Boolean(globalThis.chrome?.runtime?.id);
 
 // Create an array to hold the To-do items
 const todoArray = [];
@@ -245,47 +246,49 @@ function clearButtonsBackground() {
 function initializeCheckbox(checkbox, checked=false) {
     checkbox.addEventListener('change', handleCheckboxChange);
 }
-function handleCheckboxChange(event) {
+
+async function handleCheckboxChange(event) {
     const checkbox = event.target;
-    const isChecked = checkbox.checked;
 
-    console.log(`Checkbox id: '${checkbox.id}'`);
-
-    if (isChecked) {
+    if (checkbox.checked) {
         const index = todoArray.findIndex(item => item.id == checkbox.id);
-        todoArray[index].changeCompletionStatus();
-        awardXp(todoArray[index].difficulty);
 
-        todoArray.splice(index,1);
-        
+        try {
+            await awardXp(todoArray[index].difficulty);
+        } catch (error) {
+            logConsoleError(error);
+            checkbox.checked = false;
+            return;
+        }
+
+        todoArray[index].changeCompletionStatus();
+        todoArray.splice(index, 1);
         saveArrayToLocalStorage("todoList", todoArray);
     }
+
     displayTodoList();
 }
 
-function awardXp(difficulty) {
-    const CURRENT_XP = JSON.parse(localStorage.getItem(PET_BONUS_XP_KEY));
-    let xpReward = 0;
-    switch (difficulty) {
-        case 'Easy':
-            xpReward = XP_TODO_VALUES[0];
-            break;
-        case 'Medium':
-            xpReward = XP_TODO_VALUES[1];
-            break;
-        case 'Hard':
-            xpReward = XP_TODO_VALUES[2];
-            break;
-        default:
-            xpReward = 0;
-            break;
+async function awardXp(difficulty) {
+    const xpRewards = {
+        Easy: XP_TODO_VALUES[0],
+        Medium: XP_TODO_VALUES[1],
+        Hard: XP_TODO_VALUES[2],
     };
-    // console.log(`Awarding ${xpReward} XP...`);
+    const xpReward = xpRewards[difficulty] ?? 0;
 
-    // Set total XP to localStorage
-    localStorage.setItem(PET_BONUS_XP_KEY, CURRENT_XP + xpReward);
+    const currentValue = extension
+        ? (await chrome.storage.local.get(PET_BONUS_XP_KEY))[PET_BONUS_XP_KEY]
+        : localStorage.getItem(PET_BONUS_XP_KEY);
+    const parsedXP = Number(currentValue);
+    const currentXP = Number.isFinite(parsedXP) ? Math.max(0, Math.floor(parsedXP)) : 0;
+    const nextXP = currentXP + xpReward;
 
-    // console.log(localStorage.getItem(PET_BONUS_XP_KEY));
+    if (extension) {
+        await chrome.storage.local.set({ [PET_BONUS_XP_KEY]: nextXP });
+    } else {
+        localStorage.setItem(PET_BONUS_XP_KEY, String(nextXP));
+    }
 }
 
 function initializeDeleteButton(button) {
