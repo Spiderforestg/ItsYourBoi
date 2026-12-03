@@ -30,11 +30,10 @@ function render() {
     const card = document.createElement('li');
     card.className = 'item-card';
     card.dataset.locked = String(Boolean(locked));
-    const details = document.createElement('div');
     const heading = text('div', 'item-heading', '');
-    heading.append(text('h2', '', item.name), text('span', 'item-level', locked ? `LOCKED · Lv. ${item.level}` : `Lv. ${item.level}`));
-    details.append(heading, text('p', 'item-description', item.description));
-    if (count) details.append(text('p', 'item-owned', `IN YOUR BAG: ${count}`));
+    heading.append(text('h2', '', item.name), text('span', 'item-level', `Lv. ${item.level}`));
+    card.append(illustration(item), heading, text('p', 'item-description', item.description));
+    if (count) card.append(text('p', 'item-owned', `IN YOUR BAG: ${count}`));
     const buy = text('button', 'item-buy', '');
     buy.type = 'button';
     buy.dataset.item = item.id;
@@ -42,8 +41,7 @@ function render() {
     buy.append(text('span', '', label), text('span', '', `${item.price} G`));
     buy.disabled = !state || busy || owned || locked || !affordable;
     buy.setAttribute('aria-label', `${item.name}, ${item.price} gold. ${label}.`);
-    details.append(buy);
-    card.append(illustration(item), details);
+    card.append(buy);
     return card;
   });
   list.replaceChildren(...cards);
@@ -55,7 +53,7 @@ async function refresh() {
     if (version !== refreshVersion || busy) return;
     state = next;
     render();
-    status.textContent = 'Find a little something. Scroll to browse.';
+    status.textContent = '';
   } catch (error) {
     if (version !== refreshVersion || busy) return;
     // Stop purchases against a stale balance if storage is unavailable.
