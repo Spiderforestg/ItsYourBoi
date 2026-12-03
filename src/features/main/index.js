@@ -1,9 +1,34 @@
+import { getRoomScene } from '../pet-home/room-scene.mjs';
+
 const petNameDisplay = document.getElementById('petNameDisplay');
 const resetStorageButton = document.getElementById('resetStorageButton');
 const resetStatus = document.getElementById('resetStatus');
 const buddyLink = document.getElementById('buddyLink');
 const buddyLinkLabel = document.getElementById('buddyLinkLabel');
 const extension = Boolean(globalThis.chrome?.runtime?.id);
+
+const grove = document.querySelector('.welcome-art-scene');
+const groveImages = {
+    morning: grove.src,
+    day: new URL('../../assets/features/welcome/splash-grove-day.png', import.meta.url).href,
+    evening: new URL('../../assets/features/welcome/splash-grove-evening.png', import.meta.url).href,
+    night: new URL('../../assets/features/welcome/splash-grove-night.png', import.meta.url).href,
+};
+
+function updateGrove() {
+    const { time } = getRoomScene();
+    const image = groveImages[time];
+    if (grove.src !== image) grove.src = image;
+}
+
+updateGrove();
+window.setInterval(() => {
+    if (!document.hidden) updateGrove();
+}, 60_000);
+document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) updateGrove();
+});
+window.addEventListener('pageshow', updateGrove);
 
 if (!extension) {
     resetStorageButton.textContent = 'Reset pet name';

@@ -1,0 +1,22 @@
+.welcome-art {
+  position: relative;
+  border-block: 2px solid var(--ink);
+  background: #507e82;
+}
+
+.welcome-art-scene,
+.welcome-art-pet {
+  display: block;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.welcome-art-scene { width: 100%; }
+
+/* The doubled 22 × 25 sprite sits at (58, 14) on the 160 × 84 scene. */
+.welcome-art-pet {
+  position: absolute;
+  left: 36.25%;
+  top: 16.6667%;
+  width: 27.5%;
+}

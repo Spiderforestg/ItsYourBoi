@@ -1,0 +1,102 @@
+.pet-stage {
+  --room-art: url("../../assets/features/pet-home/room-day.png");
+  background: #b9cbad;
+}
+
+.pet-stage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--room-art) center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+
+.pet-stage:has(.window[data-time="evening"])::before {
+  filter: sepia(.28) saturate(1.12);
+}
+
+.pet-stage:has(.window[data-time="night"]) {
+  --room-art: url("../../assets/features/pet-home/room-night.png");
+  background: #849e9e;
+}
+
+.pet-stage > :is(.floor, .rug) { display: none; }
+
+.pet-stage > .window {
+  border-color: #e5c69a #a87959 #a87959 #e5c69a;
+  outline-color: #615246;
+  overflow: visible;
+  box-shadow: 4px 5px 0 #4d5a4540;
+}
+
+.pet-stage > .window::before,
+.pet-stage > .window::after {
+  background: #f3d8aa;
+  box-shadow: inset -1px -1px 0 #af8a6a;
+}
+
+.pet-stage .cloud {
+  width: 22px;
+  height: 4px;
+  left: 5px;
+  top: 22px;
+  box-shadow: 4px -3px 0 #edf3df, 43px 11px 0 #e5edda, 48px 8px 0 #e5edda;
+}
+
+.pet-stage .landscape {
+  height: 28px;
+  clip-path: polygon(0 12px, 6px 12px, 6px 8px, 14px 8px, 14px 4px,
+    24px 4px, 24px 10px, 35px 10px, 35px 14px, 47px 14px, 47px 10px,
+    55px 10px, 55px 5px, 64px 5px, 64px 0, 70px 0, 70px 5px, 100% 5px,
+    100% 100%, 0 100%);
+  background: linear-gradient(var(--land-light) 0 14px, var(--land) 14px 21px, var(--land-shadow) 21px);
+  box-shadow: none;
+}
+
+.pet-stage .landscape::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--land);
+  clip-path: polygon(0 23px, 12px 23px, 12px 19px, 24px 19px, 24px 16px,
+    35px 16px, 35px 19px, 52px 19px, 52px 23px, 66px 23px, 66px 25px, 0 25px);
+}
+
+.pet-stage .celestial {
+  clip-path: polygon(3px 0, 9px 0, 9px 3px, 100% 3px, 100% 9px,
+    9px 9px, 9px 100%, 3px 100%, 3px 9px, 0 9px, 0 3px, 3px 3px);
+}
+
+.pet-stage .dresser,
+.pet-stage .radio-button {
+  background: center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+
+.pet-stage .dresser {
+  right: 18px;
+  background-image: url("../../assets/features/pet-home/dresser.png");
+}
+
+.pet-stage .radio-button {
+  height: 46px;
+  bottom: 56px;
+  border: 0;
+  box-shadow: none;
+  background-image: url("../../assets/features/pet-home/radio.png");
+}
+
+.pet-stage .dresser > span,
+.pet-stage .radio-button > span,
+.pet-stage .radio-button::before { display: none; }
+
+.pet-stage:has(.window[data-time="night"]) :is(.dresser, .radio-button) { filter: brightness(.82); }
+.pet-stage :is(.dresser, .radio-button):hover { filter: brightness(1.12); }
+
+.pet-stage .pet-shadow {
+  background: #304d45;
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, calc(100% - 4px) 2px,
+    100% 2px, 100% 8px, calc(100% - 4px) 8px, calc(100% - 4px) 100%,
+    4px 100%, 4px 8px, 0 8px, 0 2px, 4px 2px);
+}

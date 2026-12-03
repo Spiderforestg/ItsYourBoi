@@ -11,7 +11,8 @@
 .feed-items { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
 .feed-items:not(:has(> li:not([hidden]))) { display: none; }
 .feed-item { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-content: center; column-gap: 4px; width: 100%; min-height: 48px; padding: 2px; border: 2px solid #b5bca0; background: #eee9d7; color: inherit; font: inherit; cursor: grab; }
-.feed-item[aria-pressed="true"] { border-color: #627c4f; background: #d7e6c7; }
+.feed-item { box-shadow: inset 2px 2px 0 #fcf7e7, inset -2px -2px 0 #d8cfb6; }
+.feed-item[aria-pressed="true"] { border-color: #627c4f; background: #d7e6c7; box-shadow: inset 2px 2px 0 #edf3df, inset -2px -2px 0 #acbf9a; }
 .feed-item[aria-disabled="true"] { cursor: wait; }
 .feed-item .item-art { grid-row: span 2; align-self: center; }
 .feed-item :is(.item-art, svg) { width: 24px; height: 24px; pointer-events: none; }

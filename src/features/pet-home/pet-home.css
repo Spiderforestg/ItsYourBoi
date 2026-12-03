@@ -26,52 +26,82 @@ body { width: 100%; margin: 0; font: inherit; }
 .pet-room:has(> .focus-widget:not([hidden])) { height: auto; min-height: 367px; }
 .focus-widget { display: block; flex: 0 0 auto; width: 100%; height: 351px; border: 0; background: #f9f5e7; }
 .focus-widget[hidden] { display: none; }
-.pet-stage { flex: 1; min-height: 0; position: relative; height: 262px; overflow: hidden; isolation: isolate; background: repeating-linear-gradient(90deg, transparent 0 38px, #d0dbc5 38px 40px), #e0e7cf; }
+.pet-stage {
+  flex: 1; min-height: 0; position: relative; height: 262px; overflow: hidden; isolation: isolate;
+  background:
+    repeating-linear-gradient(90deg, #fffdf02e 0 2px, transparent 2px 38px, #53674f15 38px 40px),
+    linear-gradient(#e7eed8 0 24%, #dde7ce 24% 54%, #d3dec2 54% 78%, #c7d6b7 78%);
+}
 .prototype-controls { position: absolute; z-index: 2; top: 12px; right: 12px; display: flex; gap: 6px; }
 .prototype-xp { display: grid; gap: 3px; padding: 7px 9px; border: 2px solid var(--ink); border-radius: 0; box-shadow: 2px 2px 0 #a8ae91; background: #f9f5e7; color: inherit; font: normal 16px "m5x7", monospace; cursor: pointer; }
 .prototype-xp span { font-size: 16px; color: #686c58; }
 .prototype-xp:hover { background: #f2e4b9; }
 .prototype-xp:disabled { opacity: 0.6; cursor: wait; }
 .prototype-xp:focus-visible { outline: 3px solid #287b88; outline-offset: 2px; }
-.window { --sky: #9dcbd0; --land: #88a86c; position: absolute; left: 28px; top: 24px; width: 86px; height: 78px; border: 4px solid #f9f5e7; outline: 3px solid #828d73; background: var(--sky); box-shadow: 4px 5px 0 #bdc9af; overflow: hidden; }
-.window::before, .window::after { content: ""; position: absolute; z-index: 1; background: #f9f5e7; }
+.window {
+  --sky-top: #7eb2bf; --sky: #9dcbd0; --horizon: #c7dfd0;
+  --land: #88a86c; --land-shadow: #66875b; --land-light: #a9c083;
+  position: absolute; left: 28px; top: 24px; width: 86px; height: 78px;
+  border: 4px solid #f9f5e7; border-right-color: #ddd4b9; border-bottom-color: #ddd4b9;
+  outline: 3px solid #828d73;
+  background: linear-gradient(var(--sky-top) 0 26%, var(--sky) 26% 58%, var(--horizon) 58%);
+  box-shadow: 4px 5px 0 #bdc9af; overflow: hidden;
+}
+.window::before, .window::after { content: ""; position: absolute; z-index: 1; background: #f9f5e7; box-shadow: inset -1px -1px 0 #d7ceb5; }
 .window::before { top: 0; bottom: 0; width: 4px; left: 35px; }
 .window::after { left: 0; right: 0; height: 4px; top: 34px; }
-.cloud { position: absolute; width: 30px; height: 8px; background: #edf3df; left: 7px; top: 16px; box-shadow: 8px -5px 0 #edf3df, 35px 30px 0 #edf3df; }
+.cloud { position: absolute; width: 30px; height: 8px; background: #edf3df; left: 7px; top: 16px; box-shadow: inset 0 -2px 0 #d7e3d5, 8px -5px 0 #f6f7e8, 35px 30px 0 #e5edda; }
 .wallet-clock-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; font-variant-numeric: tabular-nums; }
 .pet-wallet { display: inline-flex; align-items: center; gap: 6px; font-size: 16px; font-weight: bold; }
-.coin-icon { display: inline-block; width: 12px; height: 14px; border: 2px solid #8b6c32; background: #e8c469; box-shadow: inset 2px 0 0 #fff0a4; }
+.coin-icon { display: inline-block; width: 12px; height: 14px; border: 2px solid #8b6c32; background: linear-gradient(#f7db83 0 30%, #e8c469 30% 70%, #c99543 70%); box-shadow: inset 2px 0 0 #fff0a4; }
 .room-clock { display: block; margin-left: auto; text-align: right; white-space: nowrap; font-size: 16px; font-variant-numeric: tabular-nums; letter-spacing: 0; }
-.celestial { position: absolute; right: 12px; top: 9px; width: 12px; height: 12px; background: #ffe5a1; }
+.celestial { position: absolute; right: 12px; top: 9px; width: 12px; height: 12px; background: #ffe5a1; box-shadow: inset 2px 2px 0 #fff4c5, inset -2px -2px 0 #e9b971; }
 .stars { display: none; position: absolute; top: 11px; left: 10px; width: 2px; height: 2px; background: #fff1cd; box-shadow: 13px 12px 0 #fff1cd, 43px 24px 0 #fff1cd, 5px 32px 0 #fff1cd; }
-.landscape { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: var(--land); box-shadow: 18px -5px 0 var(--land), 53px -10px 0 var(--land); }
-.window[data-season="spring"] { --land: #a4bc84; }
-.window[data-season="summer"] { --land: #6c9e65; }
-.window[data-season="autumn"] { --land: #bc8a59; }
-.window[data-season="winter"] { --land: #e5eeeb; }
-.window[data-time="morning"] { --sky: #d9c9ba; }
-.window[data-time="day"] { --sky: #9dcbd0; }
-.window[data-time="evening"] { --sky: #d59b8e; }
+.landscape { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: linear-gradient(var(--land-light) 0 2px, var(--land) 2px 8px, var(--land-shadow) 8px); box-shadow: 18px -5px 0 var(--land), 53px -10px 0 var(--land-light); }
+.window[data-season="spring"] { --land: #a4bc84; --land-shadow: #7e9d68; --land-light: #bfd09a; }
+.window[data-season="summer"] { --land: #6c9e65; --land-shadow: #507d55; --land-light: #96bb7d; }
+.window[data-season="autumn"] { --land: #bc8a59; --land-shadow: #996342; --land-light: #d8ac69; }
+.window[data-season="winter"] { --land: #e5eeeb; --land-shadow: #b8ced5; --land-light: #f7f6e9; }
+.window[data-time="morning"] { --sky-top: #abbcca; --sky: #d9c9ba; --horizon: #f5dab0; }
+.window[data-time="evening"] { --sky-top: #9b84a5; --sky: #d59b8e; --horizon: #f2ba91; }
 .window[data-time="evening"] .celestial { top: 37px; background: #ffd09a; }
-.window[data-time="night"] { --sky: #303e65; }
+.window[data-time="night"] { --sky-top: #222e50; --sky: #303e65; --horizon: #49597a; }
 .window[data-time="night"] .cloud { display: none; }
 .window[data-time="night"] .stars { display: block; }
 .window[data-time="night"] .celestial { background: #f4e9bb; box-shadow: inset -4px 2px 0 var(--sky); }
 .window[data-time="night"] .landscape { filter: brightness(0.55); }
-.floor { position: absolute; inset: auto 0 0; height: 88px; border-top: 7px solid #8c9476; background: repeating-linear-gradient(0deg, transparent 0 25px, #c4ad85 25px 27px), repeating-linear-gradient(90deg, #ddc8a1 0 76px, #c4ad85 76px 78px); }
-.rug { position: absolute; bottom: 17px; left: 50%; transform: translateX(-50%); width: 164px; height: 49px; border: 4px solid #a26e58; background: #cf9d7c; box-shadow: inset 0 0 0 4px #e3bd95; }
+.floor {
+  position: absolute; inset: auto 0 0; height: 88px; border-top: 7px solid #8c9476;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 23px, #b88f65 23px 25px, #efd4a8 25px 27px),
+    repeating-linear-gradient(90deg, transparent 0 74px, #bd976e 74px 76px, #f1d5ab 76px 78px),
+    linear-gradient(#c7a77f 0 5px, #d6b78d 5px 27px, #dfc398 27px 54px, #e8cfa2 54px);
+  box-shadow: inset 0 2px 0 #a7ab8a;
+}
+.rug {
+  position: absolute; bottom: 17px; left: 50%; transform: translateX(-50%); width: 164px; height: 49px;
+  border: 4px solid #a26e58;
+  background: repeating-linear-gradient(90deg, #ffe8c61c 0 2px, transparent 2px 6px), linear-gradient(#deb48a 0 28%, #cf9d7c 28% 72%, #c18b6d 72%);
+  box-shadow: inset 0 0 0 3px #ebc79d, inset 0 0 0 5px #b17e65, 3px 3px 0 #b9967366;
+}
 .dresser { position: absolute; z-index: 1; right: 19px; bottom: 63px; width: 54px; height: 84px; padding: 0; border: 0; background: transparent; cursor: pointer; }
-.dresser-mirror { position: absolute; top: 0; left: 8px; width: 38px; height: 44px; border: 4px solid #87664f; outline: 2px solid #534e3c; background: linear-gradient(135deg, #e6f1dc 0 38%, #bdd7d5 38% 60%, #e6f1dc 60% 68%, #bdd7d5 68%); }
-.dresser-drawers { position: absolute; bottom: 4px; left: 0; width: 54px; height: 36px; border: 3px solid #534e3c; background: #bc9470; box-shadow: inset 0 3px 0 #e1bc8d, 0 4px 0 #87664f; }
+.dresser-mirror {
+  position: absolute; top: 0; left: 8px; width: 38px; height: 44px; border: 4px solid #87664f; outline: 2px solid #534e3c;
+  background: linear-gradient(#f0f5df, #f0f5df) 5px 6px / 7px 12px no-repeat,
+    linear-gradient(#e1eee1, #e1eee1) 10px 15px / 5px 8px no-repeat,
+    linear-gradient(#d3e5dc 0 32%, #bdd7d5 32% 76%, #a4c5c7 76%);
+  box-shadow: inset 2px 2px 0 #f3eee0, inset -2px -2px 0 #6e9a9e;
+}
+.dresser-drawers { position: absolute; bottom: 4px; left: 0; width: 54px; height: 36px; border: 3px solid #534e3c; background: repeating-linear-gradient(#d6ae83 0 3px, #bc9470 3px 12px, #a47a5d 12px 16px); box-shadow: inset 2px 0 0 #e1bc8d, inset -2px 0 0 #987055, 0 4px 0 #87664f; }
 .dresser-drawers::before { content: ""; position: absolute; top: 14px; left: 0; right: 0; height: 2px; background: #87664f; }
 .dresser-drawers::after { content: ""; position: absolute; top: 7px; left: 22px; width: 5px; height: 3px; background: #534e3c; box-shadow: 0 14px 0 #534e3c; }
 .dresser:hover .dresser-mirror { outline-color: #ad8138; }
 .dresser:focus-visible { outline: 2px dashed #287b88; outline-offset: 4px; }
-.radio-button { position: absolute; z-index: 1; bottom: 56px; left: calc(50% - 140px); display: grid; grid-template-columns: 1fr 12px; grid-template-rows: 10px 12px; align-content: center; gap: 2px; width: 50px; height: 38px; padding: 4px; border: 3px solid var(--ink); border-radius: 0; background: #d3a77e; box-shadow: 3px 3px 0 #87664f; color: inherit; cursor: pointer; }
+.radio-button { --radio-light: #e5bd92; --radio-face: #d3a77e; position: absolute; z-index: 1; bottom: 56px; left: calc(50% - 140px); display: grid; grid-template-columns: 1fr 12px; grid-template-rows: 10px 12px; align-content: center; gap: 2px; width: 50px; height: 38px; padding: 4px; border: 3px solid var(--ink); border-radius: 0; background: linear-gradient(var(--radio-light) 0 5px, var(--radio-face) 5px 26px, #b78964 26px); box-shadow: inset 2px 0 0 #f0cba1, 3px 3px 0 #87664f; color: inherit; cursor: pointer; }
 .radio-button::before { content: ""; position: absolute; top: -9px; left: 7px; width: 2px; height: 8px; background: var(--ink); transform: rotate(-35deg); transform-origin: bottom; }
-.radio-button:hover { background: #e0b98e; }
+.radio-button:hover { --radio-light: #f0caa1; --radio-face: #e0b98e; }
 .radio-button:focus-visible { outline: 2px dashed #287b88; outline-offset: 4px; }
-.radio-display { display: grid; place-items: center; grid-column: 1; grid-row: 1; border: 1px solid var(--ink); background: #9dcbd0; font-size: 8px; line-height: 1; }
+.radio-display { display: grid; place-items: center; grid-column: 1; grid-row: 1; border: 1px solid var(--ink); background: linear-gradient(#c4e2d9 0 2px, #9dcbd0 2px 6px, #7eafb9 6px); font-size: 8px; line-height: 1; }
 .radio-speaker { grid-column: 1; grid-row: 2; border: 1px solid var(--ink); background: repeating-linear-gradient(0deg, #454b3f 0 1px, #bc9470 1px 3px); }
 .radio-knob { align-self: center; justify-self: center; grid-column: 2; grid-row: 1 / span 2; width: 9px; height: 9px; border: 2px solid var(--ink); background: #e8e2cd; box-shadow: inset 1px 1px 0 #fff8e4; }
 .radio-player { position: absolute; z-index: 5; top: 12px; left: 12px; width: calc(100% - 24px); height: 160px; border: 3px solid var(--ink); box-shadow: 4px 4px 0 #877e65; background: #f9f5e7; }

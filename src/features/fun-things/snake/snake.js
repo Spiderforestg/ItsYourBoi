@@ -17,12 +17,24 @@ function render() {
     if ((x + y) % 2 === 0) context.fillRect(x * cell, y * cell, cell, cell);
   }
   if (state.food) {
+    const x = state.food.x * cell + 2;
+    const y = state.food.y * cell + 2;
     context.fillStyle = '#b76b4d';
-    context.fillRect(state.food.x * cell + 2, state.food.y * cell + 2, cell - 4, cell - 4);
+    context.fillRect(x, y, cell - 4, cell - 4);
+    context.fillStyle = '#e6af7c';
+    context.fillRect(x + 1, y + 1, 3, 2);
+    context.fillStyle = '#934e42';
+    context.fillRect(x + 1, y + cell - 6, cell - 5, 2);
   }
   state.snake.forEach((part, i) => {
+    const x = part.x * cell + 1;
+    const y = part.y * cell + 1;
     context.fillStyle = i === 0 ? '#343b36' : '#627c4f';
-    context.fillRect(part.x * cell + 1, part.y * cell + 1, cell - 2, cell - 2);
+    context.fillRect(x, y, cell - 2, cell - 2);
+    context.fillStyle = i === 0 ? '#677b59' : '#99ae78';
+    context.fillRect(x + 1, y + 1, cell - 5, 2);
+    context.fillStyle = '#454f3e';
+    context.fillRect(x + 1, y + cell - 4, cell - 3, 2);
   });
   document.querySelector('.snake-score').textContent = state.score;
   document.querySelector('.snake-message').textContent = {

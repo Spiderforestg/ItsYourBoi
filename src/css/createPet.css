@@ -1,4 +1,4 @@
-/* The shared room, palette, and pixel font come from Pet Home. */
+/* The shared palette and pixel font come from Pet Home. */
 html { width: 100%; min-width: 280px; min-height: 100%; }
 body { min-width: 280px; }
 .onboarding { width: 350px; max-width: 100%; margin: 0 auto; padding: 18px 14px 14px; }
@@ -10,16 +10,6 @@ body { min-width: 280px; }
 .eyebrow { margin: 0 0 10px; color: #627c4f; font-size: 16px; letter-spacing: 1px; }
 h1 { margin: 0 0 8px; font-size: 28px; line-height: 1; font-weight: normal; }
 .welcome-heading > p:last-child { margin: 0; color: #686c58; font-size: 18px; line-height: 1.15; }
-.welcome-room { flex: none; height: 170px; border-block: 3px solid var(--ink); }
-.welcome-room .window { left: 22px; top: 17px; width: 70px; height: 65px; }
-.welcome-room .window::before { left: 27px; }
-.welcome-room .window::after { top: 26px; }
-.welcome-room .floor { height: 49px; border-top-width: 5px; }
-.welcome-room .rug { width: 145px; height: 31px; bottom: 8px; }
-.welcome-room .pet-shadow { bottom: 19px; }
-.welcome-pet { position: absolute; left: 50%; margin-left: -44px; bottom: 22px; }
-.hello-bubble { position: absolute; z-index: 1; right: 16px; top: 19px; padding: 7px 9px; border: 2px solid var(--ink); box-shadow: 2px 2px 0 #bdc9af; background: #f9f5e7; font-size: 16px; }
-.hello-bubble::after { content: ""; position: absolute; bottom: -7px; left: 14px; width: 8px; height: 8px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); background: #f9f5e7; transform: rotate(45deg); }
 .name-panel { padding: 16px; }
 .journey-note { display: flex; align-items: center; gap: 10px; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 2px solid #dedfca; }
 .journey-star { color: #8b6c32; font-size: 27px; }

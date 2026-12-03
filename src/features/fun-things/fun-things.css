@@ -1,9 +1,9 @@
-.arcade-room { height: auto; min-height: 367px; padding: 12px; display: flex; flex-direction: column; gap: 10px; background: #e0e7cf; }
+.arcade-room { height: auto; min-height: 367px; padding: 12px; display: flex; flex-direction: column; gap: 10px; background: linear-gradient(#e7eed8 0 24%, #e0e7cf 24% 70%, #d6e0c4 70%); }
 .arcade-heading p { margin: 4px 0 0; font-size: 16px; line-height: 1.4; }
 .game-picker { display: flex; flex-direction: column; gap: 10px; }
 .arcade-heading h1 { margin: 4px 0 0; font-size: 32px; letter-spacing: 1px; }
 .game-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 72px; gap: 8px; padding: 0 3px 3px 0; align-content: start; }
-.game-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; padding: 7px; border: 2px solid var(--ink); border-radius: 0; background: #f9f5e7; color: inherit; font-family: inherit; cursor: pointer; box-shadow: 2px 2px 0 #b7ba9e; }
+.game-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; padding: 7px; border: 2px solid var(--ink); border-radius: 0; background: #f9f5e7; color: inherit; font-family: inherit; cursor: pointer; box-shadow: inset 2px 2px 0 #fffdf5, inset -2px -2px 0 #e6dec7, 2px 2px 0 #b7ba9e; }
 .game-card:hover { background: #f2e4b9; }
 .game-card[aria-pressed="true"] { background: #d7e6c7; box-shadow: inset 0 0 0 2px #7b9769; }
 .game-card:focus-visible { outline: 3px solid #287b88; outline-offset: -3px; }

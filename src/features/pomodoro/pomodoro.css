@@ -84,6 +84,7 @@ body { margin: 0; background:#e8e2cd; min-width:300px;}
   padding: 7px;
   border: 3px solid var(--ink);
   background: conic-gradient(from 0deg, #7baf87 var(--progress), #dedfca 0);
+  box-shadow: inset 3px 3px 0 #ffffff66, inset -3px -3px 0 #454b3f38;
 }
 
 .widget .dial-inner {
@@ -96,6 +97,7 @@ body { margin: 0; background:#e8e2cd; min-width:300px;}
   gap: 5px;
   border: 3px solid var(--ink);
   background: var(--paper);
+  box-shadow: inset 3px 3px 0 #fffdf5, inset -3px -3px 0 #e6dec7;
   text-align: center;
 }
 

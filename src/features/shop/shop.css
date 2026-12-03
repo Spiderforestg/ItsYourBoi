@@ -14,7 +14,7 @@ h1 { margin: 0; font-size: 30px; font-weight: normal; }
 .shop-shelf { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-color: #8c9476 #e8e2cd; scrollbar-width: thin; background: #eee9d7; }
 #shop-items { display: grid; gap: 8px; margin: 0; padding: 10px; list-style: none; }
 .item-card { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; padding: 10px; border: 2px solid var(--ink); background: #f9f5e7; box-shadow: 2px 2px 0 #c5bea8; }
-.item-art { display: grid; align-content: center; justify-items: center; align-self: start; width: 48px; height: 52px; border: 2px solid #b5bca0; background: #e0e7cf; }
+.item-art { display: grid; align-content: center; justify-items: center; align-self: start; width: 48px; height: 52px; border: 2px solid #b5bca0; background: linear-gradient(#edf1dd 0 16%, #e0e7cf 16% 82%, #d0dbbf 82%); box-shadow: inset 2px 0 0 #edf1dd, inset -2px 0 0 #d0dbbf; }
 .item-art svg { width: 36px; height: 36px; shape-rendering: crispEdges; }
 .item-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; }
 .item-heading h2 { margin: 0; font-size: 20px; font-weight: normal; }
