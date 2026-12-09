@@ -164,6 +164,12 @@
   cursor: pointer;
 }
 
+.change-set-button[data-action="import"]:hover,
+.change-set-button[data-action="export"]:hover,
+.back-to-sets:hover {
+  background: #f2e4b9;
+}
+
 .save-set-title-button:hover {
   background: #c4d9ae;
 }
