@@ -14,8 +14,23 @@ async function preview(action, itemId) {
   }
   return shopView(timer.focusMinutes, bonus, baseline, saved);
 }
+
+async function readExtensionShop() {
+  const saved = await chrome.storage.local.get([SHOP_KEY, PET_BONUS_XP_KEY, PET_XP_BASELINE_KEY]);
+  let synced = {};
+  try {
+    synced = await chrome.storage.sync.get([KEY, SHOP_KEY]);
+  } catch (error) {
+    console.warn('Could not load synced Shop data; using local defaults:', error);
+  }
+  const timer = settle(synced[KEY] || initialState()).state;
+  const shop = saved[SHOP_KEY] ?? synced[SHOP_KEY];
+  return shopView(timer.focusMinutes, saved[PET_BONUS_XP_KEY], saved[PET_XP_BASELINE_KEY], shop);
+}
+
 export async function requestShop(action = 'read', itemId) {
   if (extension) {
+    if (action === 'read') return readExtensionShop();
     const response = await chrome.runtime.sendMessage({ target: 'shop', action, itemId });
     if (!response?.shop || response.error) throw new Error(response?.error || 'Shop unavailable. Reload the extension and try again.');
     return response.shop;

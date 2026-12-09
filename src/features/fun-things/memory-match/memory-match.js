@@ -1,3 +1,6 @@
+import { SHOP_KEY, BONUS_GOLD_KEY } from '../../shop/catalog.mjs';
+import { PET_BONUS_XP_KEY } from '../../pet-home/pet-progress.mjs';
+
 const STORAGE_KEY = 'flashcards';
 const SETS_STORAGE_KEY = 'flashcardSets';
 const SCORES_STORAGE_KEY = 'memoryMatchScores';
@@ -13,6 +16,10 @@ const movesCount = document.querySelector('#moves-count');
 const cardsCount = document.querySelector('#cards-count');
 const timer = document.querySelector('#timer');
 const bestScore = document.querySelector('#best-score');
+const rewardDialog = document.querySelector('#reward-dialog');
+const rewardXP = document.querySelector('#reward-xp');
+const rewardGold = document.querySelector('#reward-gold');
+const rewardClose = document.querySelector('#reward-close');
 
 let sets = [];
 let deck = [];
@@ -24,6 +31,89 @@ let timerId = null;
 let startedAt = 0;
 let elapsedMilliseconds = 0;
 let roundId = 0;
+
+function randomBetween(minimum, maximum) {
+  return minimum + Math.floor(Math.random() * (maximum - minimum + 1));
+}
+
+function completionRewards(cardTotal) {
+  const progress = Math.max(0, Math.min(8, cardTotal - 2));
+  const minimumGold = Math.floor(1 + progress * 4 / 8);
+  const maximumGold = Math.floor(1 + progress * 6 / 8);
+  const minimumXP = Math.floor(1 + progress * 9 / 8);
+  const maximumXP = Math.floor(1 + progress * 14 / 8);
+  return {
+    gold: randomBetween(minimumGold, maximumGold),
+    xp: randomBetween(minimumXP, maximumXP),
+  };
+}
+
+async function saveCompletionRewards({ xp, gold }) {
+  if (extension) {
+    const [xpSaved, shopSaved] = await Promise.all([
+      chrome.storage.local.get(PET_BONUS_XP_KEY),
+      chrome.storage.local.get(SHOP_KEY),
+    ]);
+    const syncedShop = shopSaved[SHOP_KEY] === undefined
+      ? (await chrome.storage.sync.get(SHOP_KEY))[SHOP_KEY]
+      : undefined;
+    const currentXP = Number.isFinite(Number(xpSaved[PET_BONUS_XP_KEY]))
+      ? Math.max(0, Math.floor(Number(xpSaved[PET_BONUS_XP_KEY]))) : 0;
+    const currentShop = shopSaved[SHOP_KEY] ?? syncedShop;
+    const savedShop = currentShop && typeof currentShop === 'object' ? currentShop : {};
+    const currentGold = Number.isFinite(Number(savedShop[BONUS_GOLD_KEY]))
+      ? Math.max(0, Math.floor(Number(savedShop[BONUS_GOLD_KEY]))) : 0;
+    const nextXP = currentXP + xp;
+    const nextShop = { ...savedShop, [BONUS_GOLD_KEY]: currentGold + gold };
+    await chrome.storage.local.set({
+      [PET_BONUS_XP_KEY]: nextXP,
+      [SHOP_KEY]: nextShop,
+    });
+    const savedRewards = await chrome.storage.local.get([PET_BONUS_XP_KEY, SHOP_KEY]);
+    if (savedRewards[PET_BONUS_XP_KEY] !== nextXP ||
+        savedRewards[SHOP_KEY]?.[BONUS_GOLD_KEY] !== nextShop[BONUS_GOLD_KEY]) {
+      throw new Error('Extension reward storage verification failed.');
+    }
+
+    // Keep a localStorage copy as well so rewards remain available to pages
+    // running outside the extension storage API.
+    localStorage.setItem(PET_BONUS_XP_KEY, String(nextXP));
+    localStorage.setItem(SHOP_KEY, JSON.stringify(nextShop));
+    if (Number(localStorage.getItem(PET_BONUS_XP_KEY)) !== nextXP ||
+        parseJson(localStorage.getItem(SHOP_KEY), {})[BONUS_GOLD_KEY] !== nextShop[BONUS_GOLD_KEY]) {
+      throw new Error('Local reward storage verification failed.');
+    }
+    return;
+  }
+
+  const currentXP = Number(localStorage.getItem(PET_BONUS_XP_KEY));
+  const currentShop = parseJson(localStorage.getItem(SHOP_KEY), {});
+  const currentGold = Number(currentShop?.[BONUS_GOLD_KEY]);
+  const nextXP = (Number.isFinite(currentXP) ? Math.max(0, Math.floor(currentXP)) : 0) + xp;
+  const nextShop = {
+    ...(currentShop && typeof currentShop === 'object' ? currentShop : {}),
+    [BONUS_GOLD_KEY]: (Number.isFinite(currentGold) ? Math.max(0, Math.floor(currentGold)) : 0) + gold,
+  };
+  localStorage.setItem(PET_BONUS_XP_KEY, String(nextXP));
+  localStorage.setItem(SHOP_KEY, JSON.stringify(nextShop));
+  if (Number(localStorage.getItem(PET_BONUS_XP_KEY)) !== nextXP ||
+      parseJson(localStorage.getItem(SHOP_KEY), {})[BONUS_GOLD_KEY] !== nextShop[BONUS_GOLD_KEY]) {
+    throw new Error('Local reward storage verification failed.');
+  }
+}
+
+async function showCompletionReward(cardTotal) {
+  const rewards = completionRewards(cardTotal);
+  rewardXP.textContent = `+${rewards.xp} XP`;
+  rewardGold.textContent = `+${rewards.gold} GOLD`;
+  try {
+    await saveCompletionRewards(rewards);
+  } catch (error) {
+    console.error('Could not save memory match rewards:', error);
+    gameStatus.textContent += ' Rewards could not be saved.';
+  }
+  rewardDialog.showModal();
+}
 
 function createCard(title, description) {
   return { title: String(title).trim(), description: String(description).trim() };
@@ -233,6 +323,7 @@ function revealCard(index, button) {
       const isNewBest = saveScore(setSelect.value, deck.length / 2);
       updateBestScore();
       gameStatus.textContent = `Complete: ${deck.length / 2} cards in ${formatTime(elapsedMilliseconds)} (${moves} moves)${isNewBest ? ' — NEW BEST!' : ''}`;
+      showCompletionReward(deck.length / 2);
     }
   } else {
     gameStatus.textContent = 'Not a match — try again.';
@@ -251,4 +342,5 @@ function revealCard(index, button) {
 
 startButton.addEventListener('click', startGame);
 setSelect.addEventListener('change', updateBestScore);
+rewardClose.addEventListener('click', () => rewardDialog.close());
 loadSets();

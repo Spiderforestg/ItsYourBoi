@@ -18,7 +18,11 @@
 * { box-sizing: border-box; }
 button, input, select, textarea { font-family: inherit; }
 /* Give Chrome's popup autosizing a width independent of its initial viewport. */
-html { width: 350px; min-width: 350px; }
+html {
+  width: 350px;
+  min-width: 350px;
+  scrollbar-gutter: stable;
+}
 /* Chrome's extension stylesheet sets a default font directly on body. */
 body { width: 100%; margin: 0; font: inherit; }
 .home { padding: 4px 14px 14px; display: flex; flex-direction: column; }

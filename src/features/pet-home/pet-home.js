@@ -89,11 +89,20 @@ function renderProgress(state, bonusXP = prototypeXP, baseline = focusBaseline) 
 async function refreshProgress() {
   try {
     if (extension) {
-      const response = await chrome.runtime.sendMessage({ target: 'pomodoro' });
-      if (!response?.state || response.error) throw new Error('Timer unavailable');
       const saved = await chrome.storage.local.get([SHOP_KEY, PET_BONUS_XP_KEY, PET_XP_BASELINE_KEY]);
-      shopData = saved[SHOP_KEY] ?? (await chrome.storage.sync.get(SHOP_KEY))[SHOP_KEY];
-      renderProgress(response.state, saved[PET_BONUS_XP_KEY], saved[PET_XP_BASELINE_KEY]);
+      let synced = {};
+      try {
+        synced = await chrome.storage.sync.get([KEY, SHOP_KEY]);
+      } catch (error) {
+        console.warn('Could not load synced Home data; using local defaults:', error);
+      }
+      shopData = saved[SHOP_KEY]
+        ?? synced[SHOP_KEY]
+        ?? JSON.parse(localStorage.getItem(SHOP_KEY) ?? 'null');
+      const bonusXP = saved[PET_BONUS_XP_KEY] ?? Number(localStorage.getItem(PET_BONUS_XP_KEY));
+      const baseline = saved[PET_XP_BASELINE_KEY] ?? Number(localStorage.getItem(PET_XP_BASELINE_KEY));
+      const state = synced[KEY] || initialState();
+      renderProgress(state, bonusXP, baseline);
     } else {
       const saved = localStorage.getItem(KEY);
       shopData = JSON.parse(localStorage.getItem(SHOP_KEY) ?? 'null');
@@ -192,6 +201,10 @@ document.addEventListener('visibilitychange', () => {
     updateRoomScene();
     refreshProgress();
   }
+});
+window.addEventListener('pageshow', () => {
+  updateRoomScene();
+  refreshProgress();
 });
 
 const pet = document.querySelector('.pet');

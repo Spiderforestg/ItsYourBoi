@@ -40,6 +40,16 @@
       <div class="board" id="game-board" aria-live="polite"></div>
       <p class="game-status" id="game-status" role="status" aria-live="polite">Choose a set to begin.</p>
     </section>
+    <dialog class="reward-dialog" id="reward-dialog" aria-labelledby="reward-title">
+      <p class="reward-eyebrow">GAME COMPLETE</p>
+      <h2 id="reward-title">NICE MATCHING!</h2>
+      <p class="reward-message">You matched the whole set.</p>
+      <div class="reward-totals" aria-live="polite">
+        <span class="reward-total reward-xp"><strong id="reward-xp">+0 XP</strong><small>EXPERIENCE</small></span>
+        <span class="reward-total reward-gold"><strong id="reward-gold">+0 GOLD</strong><small>REWARD</small></span>
+      </div>
+      <button class="primary-button reward-close" id="reward-close" type="button">CONTINUE <span aria-hidden="true">→</span></button>
+    </dialog>
     <nav class="main-menu" aria-label="Main navigation" data-page="games" hidden></nav>
   </main>
   <script type="module" src="memory-match.js"></script>

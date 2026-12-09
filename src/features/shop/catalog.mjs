@@ -1,6 +1,7 @@
 import { getPetProgress } from '../pet-home/pet-progress.mjs';
 
 export const SHOP_KEY = 'boiShopV1';
+export const BONUS_GOLD_KEY = 'petBonusGold';
 export const TEST_GOLD_AMOUNT = 100;
 export const ITEMS = [
   { id: 'apple', name: 'Crisp apple', category: 'food', price: 5, level: 1, description: 'A crunchy little treat.', icon: 'apple' },
@@ -19,6 +20,7 @@ export function normalizeShop(saved) {
   return {
     spent: whole(saved?.spent),
     testGold: whole(saved?.testGold),
+    [BONUS_GOLD_KEY]: whole(saved?.[BONUS_GOLD_KEY]),
     inventory: Object.fromEntries(ITEMS.map(item => [item.id, whole(saved?.inventory?.[item.id])])),
   };
 }
@@ -26,7 +28,7 @@ export function shopView(focusMinutes, bonusXP, baseline, saved) {
   const shop = normalizeShop(saved);
   return {
     ...shop,
-    gold: Math.max(0, whole(focusMinutes) - shop.spent + shop.testGold),
+    gold: Math.max(0, whole(focusMinutes) - shop.spent + shop.testGold + shop[BONUS_GOLD_KEY]),
     level: getPetProgress(focusMinutes, bonusXP, baseline).level,
   };
 }
