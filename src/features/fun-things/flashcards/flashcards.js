@@ -210,6 +210,8 @@ function setEditMode(editing) {
   activeSetTitleEditor.hidden = !editing;
   activeSetTitle.hidden = editing;
   editSetButton.hidden = editing;
+  importButton.hidden = !editing;
+  exportButton.hidden = !editing;
   studyButton.hidden = editing;
   saveSetTitleButton.hidden = !editing;
   cancelSetTitleButton.hidden = !editing;
@@ -218,8 +220,6 @@ function setEditMode(editing) {
 
 editSetButton.addEventListener('click', () => {
   if (!currentSet) return;
-  importButton.hidden = false;
-  exportButton.hidden = false;
   activeSetTitleInput.value = currentSet.name;
   setEditMode(true);
   activeSetTitleInput.focus();
