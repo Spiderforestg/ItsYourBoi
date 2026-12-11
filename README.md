@@ -1,6 +1,18 @@
 # ItsYourBoi
 - A study extension for Chromium and Firefox to help you focus, with a gamified feel.
 
+## A Quick Overview:
+- Meet, Name, and Customize your pet!
+- Orginize tasks effectively!
+- Focus with the pomodoro method!
+- Study with Flashcards!
+- Earn Exp and Coins from being productive!
+- Focus better with background lofi music!
+- Use Coins in the Shop!
+- Feed your Pet for boosts!
+- Built in games for breaks!
+- More to come!
+
 ## Lofi radio
 
 Open the radio beside Boi to play the bundled lofi tracks. Playback is owned by an
@@ -9,16 +21,34 @@ uses an offscreen document; Firefox uses its background page.
 
 ## Pomodoro timer
 
-Open **Pomodoro Timer** from the extension popup. Start with 25 minutes of focus,
+Open **Focus** from the extension popup. Start with 25 minutes of focus,
 a 5-minute short break, and a 15-minute long break after every four completed
 focus sessions. Each next session waits for you to press Start.
 
 - Pause, resume, reset, skip, or switch session types.
-- Adjust each length from 1 to 120 whole minutes in Settings. Saving resets the current timer.
-- Track finished focus sessions and focused minutes, and keep a small task list.
+- Adjust each session length in Settings. Saving resets the current timer.
+- Track finished focus sessions and focused minutes.
 - The timer continues when the popup closes. A browser notification announces completion.
 - Timer state syncs across devices signed into the same Chrome account or the same Firefox account. Chrome and Firefox do not sync with each other.
 - Skipped and reset sessions do not earn progress. Statistics are lifetime totals.
+
+## Shop
+
+Open **SHOP** from Pet Home to browse clothes, food, and hats. Scroll within the
+item list or use the category filters. Completed focus earns **1 gold per minute**;
+existing completed focus minutes count too. Test XP changes pet level but earns no
+gold. Each item shows its price and required level. Purchases deduct gold and save
+to your bag; clothes and hats can be owned once, while food can be bought repeatedly.
+Use **+100 TEST GOLD** next to the Shop balance to add spendable gold without
+changing focus time or pet level. Test gold is saved locally.
+
+Open **FEED** and drag food from the bag onto your owl. You can also select a
+food item and then select the owl. Each feeding uses one item from the bag.
+
+The extension stores the bag and spending in local Chrome storage. It copies any
+previously synced purchases on first use. Focus totals still use the timer’s
+sync storage. The web preview uses local storage and Web Locks to serialize bag
+changes between tabs. Reload the extension after updating.
 
 ### Try it locally
 
@@ -55,32 +85,3 @@ break after four focus sessions.
 For radio playback, start a track, close the popup, then reopen it and confirm the
 track is still playing and the controls reflect its state. Check this in Chromium
 and Firefox.
-
-## Helpful Resources
-
-### JavaScript
-
-[Importing classes from external JavaScript files](https://bobbyhadz.com/blog/javascript-import-class-from-another-file#import-a-class-from-another-file-using-javascript)
-
-[Creating an HTML element using JavaScript](https://www.w3schools.com/jsref/met_document_createelement.asp)
-
-[Adding an HTML class to an HTML element with JavaScript](https://www.w3schools.com/howto/howto_js_add_class.asp)
-
-[Retrieve values from all types of HTML inputs in JavaScript](https://dev.to/milliemolotov/how-to-retrieve-values-from-all-types-of-html-inputs-in-javascript-3143)
-## Shop
-
-Open **SHOP** from Pet Home to browse clothes, food, and hats. Scroll within the
-item list or use the category filters. Completed focus earns **1 gold per minute**;
-existing completed focus minutes count too. Test XP changes pet level but earns no
-gold. Each item shows its price and required level. Purchases deduct gold and save
-to your bag; clothes and hats can be owned once, while food can be bought repeatedly.
-Use **+100 TEST GOLD** next to the Shop balance to add spendable gold without
-changing focus time or pet level. Test gold is saved locally.
-
-Open **FEED** and drag food from the bag onto your owl. You can also select a
-food item and then select the owl. Each feeding uses one item from the bag.
-
-The extension stores the bag and spending in local Chrome storage. It copies any
-previously synced purchases on first use. Focus totals still use the timer’s
-sync storage. The web preview uses local storage and Web Locks to serialize bag
-changes between tabs. Reload the extension after updating.
